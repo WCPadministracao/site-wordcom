@@ -46,6 +46,15 @@ footer.wordcomFooter {
   margin-top: 20px;
 }
 
+.wordcomFooter .footerDunsSeal {
+  display: block;
+  width: 114px;
+  max-width: 100%;
+  height: 97px;
+  margin-top: 24px;
+  border: 0;
+}
+
 .wordcomFooter h2, .wordcomFooter h3 {
   margin: 0 0 20px;
   color: #f9f9f9;

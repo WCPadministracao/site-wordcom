@@ -18,6 +18,19 @@ const navegacao = [
   { nome: "Agenda", href: "#agenda" },
 ];
 
+// The official loader uses document.write. A separate document lets it run
+// during HTML parsing without interfering with React's page rendering.
+const documentoSeloDuns = `<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <style>html, body { margin: 0; padding: 0; } iframe { display: block; border: 0; }</style>
+  </head>
+  <body>
+    <script src="https://dunsregistered.dnb.com" type="text/javascript"></script>
+  </body>
+</html>`;
+
 export function FooterWordcom({ whatsapp, solucoes, homeHref = "" }: FooterWordcomProps) {
   return (
     <footer className="wordcomFooter" id="rodape">
@@ -37,6 +50,15 @@ export function FooterWordcom({ whatsapp, solucoes, homeHref = "" }: FooterWordc
             width={1474}
             height={586}
             sizes="(max-width: 600px) 184px, 204px"
+          />
+          <iframe
+            className="footerDunsSeal"
+            title="Selo D-U-N-S Registered"
+            srcDoc={documentoSeloDuns}
+            width={114}
+            height={97}
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
           />
         </div>
 

@@ -166,6 +166,7 @@ const eventos = [
     mes: "SET 2026",
     local: "Campinas · Viracopos",
     nome: "Encontro Nacional Indústria Porto",
+    href: "https://encontroindustriaporto.com.br/",
   },
   {
     iso: "2026-11-19",
@@ -173,6 +174,15 @@ const eventos = [
     mes: "NOV 2026",
     local: "São Paulo",
     nome: "Encontro Nacional Indústria Porto",
+    href: "https://encontroindustriaporto.com.br/",
+  },
+  {
+    iso: "2026-12-10",
+    dia: "10",
+    mes: "DEZ 2026",
+    local: "Campinas",
+    nome: "Empreenda Sim",
+    href: "https://empreendasim.com.br/",
   },
 ];
 
@@ -344,7 +354,7 @@ export default function Home() {
                   <h3>{e.nome}</h3>
                 </div>
                 <a
-                  href="https://encontroindustriaporto.com.br/"
+                  href={e.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Ver o ${e.nome} de ${e.mes} (abre em nova aba)`}
