@@ -53,11 +53,6 @@ const links = [
     href: "https://www.youtube.com/@wordcompublicidade360",
   },
   {
-    title: "Túnel Santos–Guarujá Formulário",
-    detail: "Acesse o formulário da WordCom no Google Forms.",
-    href: "https://docs.google.com/forms/d/e/1FAIpQLSd8hXmWXn1Z7UeDJRFWfHsyWic6J1i3TyNBwaYXjN0VAFAaUA/viewform",
-  },
-  {
     title: "Vamos conversar",
     detail: "Conta o que a sua marca precisa e a gente responde pelo WhatsApp.",
     href: "https://api.whatsapp.com/send/?phone=5511974256616&text=Ol%C3%A1%21+Conheci+a+WordCom+pelo+site+e+gostaria+de+conversar+sobre+um+projeto+de+comunica%C3%A7%C3%A3o+para+a+minha+empresa.&type=phone_number&app_absent=0",
