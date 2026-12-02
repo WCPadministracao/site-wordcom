@@ -109,6 +109,26 @@ export default function BioPage() {
             aceita url() em backdrop-filter — ver bio.module.css. */}
         <FiltroVidro />
 
+        <div className={styles.selos} role="group" aria-label="Selos da WordCom">
+            <iframe
+              className={styles.seloDuns}
+              src="/integracoes/selo-duns.html"
+              title="Selo D-U-N-S Registered"
+              width={114}
+              height={97}
+              loading="lazy"
+              referrerPolicy="origin"
+            />
+            <Image
+              className={styles.seloMlabs}
+              src="/marca/mlabs-partner-silver-vertical.png"
+              alt="mLabs Partner Silver"
+              width={893}
+              height={1207}
+              sizes="72px"
+            />
+        </div>
+
         <footer className={styles.footer}>
           <p>Agência de publicidade e marketing 360º</p>
         </footer>
