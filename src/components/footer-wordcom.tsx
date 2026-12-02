@@ -43,14 +43,6 @@ export function FooterWordcom({ whatsapp, solucoes, homeHref = "" }: FooterWordc
           <p className="footerDescription">
             Publicidade, marketing e comunicação integrada para conectar marcas, pessoas e resultados.
           </p>
-          <Image
-            className="footerPartnerSeal"
-            src="/marca/mlabs-partner-silver.png"
-            alt="Selo mLabs Partner Silver"
-            width={1474}
-            height={586}
-            sizes="(max-width: 600px) 184px, 204px"
-          />
           <iframe
             className="footerDunsSeal"
             title="Selo D-U-N-S Registered"
@@ -59,6 +51,14 @@ export function FooterWordcom({ whatsapp, solucoes, homeHref = "" }: FooterWordc
             height={97}
             loading="lazy"
             referrerPolicy="strict-origin-when-cross-origin"
+          />
+          <Image
+            className="footerPartnerSeal"
+            src="/marca/mlabs-partner-silver.png"
+            alt="Selo mLabs Partner Silver"
+            width={1474}
+            height={586}
+            sizes="(max-width: 600px) 184px, 204px"
           />
         </div>
 
