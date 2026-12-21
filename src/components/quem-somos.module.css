@@ -1,116 +1,219 @@
-.section:global(.section) {
+/* Quem somos — medidas da seção "Nosso processo" do tarqstudio.com, lidas no
+   navegador, com a paleta e as fontes da identidade nova:
+   título 72px (40px até 1024), número 48px, nome da etapa 24px em caixa-alta,
+   etapa de 700px, faixa a 96px do título, régua de 34px com fio 1px a 17%.
+   Lá o fundo é claro; aqui a seção é transparente sobre o fundo do site, e o
+   texto é #eeeeee. Título e números em Lexend (--font-titulo), nomes das
+   etapas em Montserrat, como os dois papéis da referência. */
+
+/* A trilha é a altura que a rolagem percorre: uma tela + o percurso da faixa
+   (medido no JS). Classe dobrada para vencer
+   `main > section:not(.numbers) { align-content: center; min-height: 100svh }`
+   (secoes.css, 0,1,2), que centralizaria o palco no meio da trilha. */
+.trilha.trilha {
   position: relative;
-  isolation: isolate;
-  display: grid;
-  align-content: start;
+  height: calc(100svh + var(--percurso, 0px));
   min-height: 0;
-  padding-block: 88px;
-  scroll-margin-top: 104px;
-  background: #07030f;
-  color: #f9f9f9;
+  align-content: normal;
+  scroll-margin-top: 0;
+  color: #eeeeee;
 }
 
-.background {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: 0.82;
-  pointer-events: none;
+/* Sem a classe global .section de propósito: ela traz overflow: hidden, que
+   desligaria o sticky. */
+.palco {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  /* 120px no topo: na referência a seção prende a 60px do topo e tem 60px de
+     respiro; aqui a navbar flutuante ocupa essa faixa. */
+  padding: 120px 40px 60px;
 }
 
-.backgroundFrame { width: 100%; height: 100%; }
+/* ---------- título ---------- */
 
-.background::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, #07030fe6 0%, #07030f99 46%, transparent 62%);
-}
-
-.video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: right center;
-}
-
-.content {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  gap: 48px;
-  width: 100%;
-  max-width: 1440px;
-  margin-inline: auto;
-}
-
-.content h2 {
+.titulo {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
   margin: 0;
-  font-size: 64px;
-  font-weight: 780;
-  line-height: 0.98;
-  font-optical-sizing: auto;
-  letter-spacing: 0;
+  font-size: inherit;
 }
 
-.layout {
-  min-width: 0;
+/* A janela esconde a palavra enquanto ela desliza para dentro. */
+.janela {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.palavra {
+  display: inline-block;
+  font-family: var(--font-titulo), var(--font-wordcom), Arial, sans-serif;
+  font-size: 72px;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.janela:first-child .palavra {
+  transform: translateX(-105%);
+}
+
+.janela:last-child .palavra {
+  transform: translateX(105%);
+}
+
+.titulo[data-entrou="true"] .palavra {
+  transform: none;
+}
+
+/* ---------- faixa de etapas ---------- */
+
+.faixa {
+  display: flex;
+  flex-flow: row;
+  gap: 0;
+  width: max-content;
+  margin: 96px 0 0;
+  padding: 0;
+  list-style: none;
+  will-change: transform;
+}
+
+.etapa {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 700px;
+}
+
+.cabeca {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 34px;
+}
+
+.numero {
+  font-family: var(--font-titulo), var(--font-wordcom), Arial, sans-serif;
+  font-size: 48px;
+  font-weight: 300;
+  line-height: 0.87;
+  font-variant-numeric: tabular-nums;
+}
+
+.nome {
+  margin: 0;
+  font-family: var(--font-wordcom), Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 0.87;
+  text-transform: uppercase;
+  white-space: pre-line;
+}
+
+.regua {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  height: 34px;
+}
+
+.fio,
+.tique {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: rgb(238 238 238 / 0.17);
+}
+
+.fio {
   width: 100%;
-  max-width: 980px;
-  margin-inline: auto;
+  height: 1px;
 }
 
-.content h2 :global(.tituloDestaque) {
-  background: var(--titulo-destaque);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+.tique {
+  width: 1px;
+  height: 23px;
 }
 
-@media (max-width: 1100px) {
-  .content {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 36px;
-  }
-  /* Clip without a scroll container so the viewport-sized artwork can stay sticky. */
-  .section:global(.section) { overflow: clip; }
+/* ---------- telas menores (os mesmos degraus da referência) ---------- */
 
-  .background {
-    inset: 0;
-  }
-
-  .backgroundFrame {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-  }
-
-  .background::after {
-    background: #07030f99;
-  }
-
-  .video {
-    object-fit: cover;
-    object-position: right center;
-  }
-
-  .layout {
-    min-height: 0;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
+@media (max-width: 1024px) {
+  .palavra {
+    font-size: 40px;
   }
 }
 
-@media (max-width: 700px) {
-  .section:global(.section) {
-    padding-top: 72px;
-    padding-bottom: 64px;
+@media (max-width: 768px) {
+  .palco {
+    padding: 104px 16px 40px;
   }
 
-  .content h2 {
+  .titulo {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+
+  .titulo .janela:last-child {
+    align-self: flex-end;
+  }
+
+  .faixa {
+    margin-top: 40px;
+  }
+
+  .etapa {
+    box-sizing: border-box;
+    width: calc(100vw - 48px);
+  }
+
+  .numero {
     font-size: 36px;
   }
 
-  .content { gap: 28px; }
+  .nome {
+    font-size: 18px;
+  }
+}
+
+/* ---------- movimento reduzido ---------- */
+
+/* Nada prende nem corre de lado: a seção vira uma página comum com as etapas
+   em grade, e o título já aparece no lugar. */
+@media (prefers-reduced-motion: reduce) {
+  .trilha.trilha {
+    height: auto;
+  }
+
+  .palco {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+
+  .palavra,
+  .janela:first-child .palavra,
+  .janela:last-child .palavra {
+    transform: none;
+    transition: none;
+  }
+
+  .faixa {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    row-gap: 48px;
+    width: auto;
+    will-change: auto;
+  }
+
+  .etapa {
+    width: auto;
+  }
 }
