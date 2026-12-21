@@ -4,10 +4,8 @@
    disputa especificidade com nenhuma das 18 folhas globais do projeto — que é
    a dor recorrente daqui.
 
-   A marca entra como background-image e não como <img>: o favicon.svg traz
-   gradientes com IDs próprios e um <style> com classes genéricas (.cls-1 a
-   .cls-4). Inline, esse <style> viraria CSS global e os IDs colidiriam se o
-   ícone aparecesse duas vezes. Como imagem de fundo, fica tudo contido. */
+   A marca entra como background-image e não como <img>: é decorativa (o
+   botão já tem rótulo próprio). Identidade nova: o polvo laranja #ff5f01. */
 
 .marca {
   position: fixed;
@@ -37,7 +35,7 @@
   border-radius: 999px;
   border: 1px solid #ffffff2e;
   background-color: #15101cf0;
-  background-image: url("/marca/favicon.svg");
+  background-image: url("/marca/polvo-laranja.png");
   background-repeat: no-repeat;
   background-position: center;
   /* a marca ocupa pouco mais da metade do botão: o resto é respiro */

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat } from "next/font/google";
+import { Lexend, Montserrat } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { SITE } from "@/lib/site";
@@ -18,6 +18,14 @@ const montserrat = Montserrat({
   display: "swap",
 });
 
+/* Lexend: a fonte dos títulos na identidade nova (hero e títulos de seção).
+   Escolhida pelo dono no lugar da Franie. O CSS usa --font-titulo. */
+const lexend = Lexend({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-titulo",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   /* Sem metadataBase, as URLs de Open Graph e Twitter saem RELATIVAS, e nenhuma
      rede social resolve isso: o site compartilhado no WhatsApp, LinkedIn ou
@@ -32,13 +40,16 @@ export const metadata: Metadata = {
   title: "WordCom — A última PALAVRA em comunicação",
   description:
     "Publicidade, marketing, conteúdo, audiovisual e eventos em uma comunicação integrada.",
+  /* Identidade nova: o polvo laranja #ff5f01 (public/marca/polvo-laranja.png)
+     substitui o favicon.svg em gradiente. Arquivos com nome novo e o ?v=
+     trocado para o navegador não servir o ícone antigo do cache. */
   icons: {
     icon: [
-      { url: "/marca/favicon.svg", type: "image/svg+xml" },
-      { url: "/marca/favicon-32.png", type: "image/png", sizes: "32x32" },
+      { url: "/marca/favicon-polvo-32.png", type: "image/png", sizes: "32x32" },
+      { url: "/marca/favicon-polvo-192.png", type: "image/png", sizes: "192x192" },
     ],
-    shortcut: "/favicon.ico?v=wordcom-20261027",
-    apple: { url: "/marca/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    shortcut: "/favicon.ico?v=wordcom-polvo-20261221",
+    apple: { url: "/marca/apple-touch-icon-polvo.png", sizes: "180x180", type: "image/png" },
   },
   openGraph: {
     title: "WordCom — A última PALAVRA em comunicação",
@@ -77,7 +88,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={montserrat.variable}>
+    <html lang="pt-BR" className={`${montserrat.variable} ${lexend.variable}`}>
       <head>
         {/* ---- Consent Mode v2: o estado PRECISA existir antes do GTM ----
 

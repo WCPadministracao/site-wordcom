@@ -446,7 +446,7 @@ footer img {
 
 .headingJornada h2 strong {
   font-weight: inherit;
-  background: linear-gradient(104deg, #a855f7, #e0479a 48%, #ff7d00);
+  background: var(--titulo-destaque);
   -webkit-background-clip: text;
   background-clip: text;
   color: #0000;

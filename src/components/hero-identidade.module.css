@@ -1,6 +1,12 @@
 /* Hero da identidade nova: a logo 3D mora dentro do círculo, à direita.
    O lado esquerdo fica livre para o texto que o dono vai mandar. */
 
+/* Lexend, a fonte dos títulos (declarada no layout como --font-titulo).
+   Na seção inteira: as duas frases e a dica "Role" herdam. */
+.fonte {
+  font-family: var(--font-titulo), var(--font-wordcom), Arial, sans-serif;
+}
+
 .palco {
   position: absolute;
   inset: 0;

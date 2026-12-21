@@ -43,9 +43,12 @@
 @import "./fundo-site.css";
 @import "./titulos-secoes.css";
 
-/* Padrao compartilhado dos destaques nos titulos da pagina inicial. */
+/* Padrao compartilhado dos destaques nos titulos da pagina inicial.
+   Identidade nova: laranja chapado #ff5f01 no lugar do gradiente roxo-rosa-
+   laranja. Segue como "gradiente" de uma cor só porque os destaques pintam
+   via background-clip: text (o BlurText herda o fundo palavra a palavra). */
 :root {
-  --titulo-destaque: linear-gradient(104deg, #a855f7, #e0479a 48%, #ff7d00);
+  --titulo-destaque: linear-gradient(#ff5f01, #ff5f01);
 }
 
 main :is(.section, .contact) h2 .tituloDestaque,

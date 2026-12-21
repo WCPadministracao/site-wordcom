@@ -15,6 +15,9 @@
    80px e o mesmo de antes, e continua abaixo do limite de 6rem do projeto. */
 :root {
   --titulo-secao-tamanho: clamp(30px, 7.4vw, 80px);
+  /* Identidade nova: títulos em Lexend (--font-titulo, do layout), a mesma
+     fonte da hero. Montserrat fica de reserva enquanto a Lexend carrega. */
+  --fonte-titulo: var(--font-titulo), var(--font-wordcom), Arial, sans-serif;
 }
 
 /* Shared only by homepage section headings, never hero or case-page titles. */
@@ -24,6 +27,7 @@ main > :is(.section, .contact) h2:is([data-blur-title], [data-fold-title], [data
   max-width: 1180px;
   margin-inline: auto;
   padding-block: 0.08em;
+  font-family: var(--fonte-titulo);
   font-size: var(--titulo-secao-tamanho);
   font-weight: 780;
   line-height: 1.12;
@@ -48,7 +52,7 @@ main > .section h2[data-rotating-title] {
 @media (max-width: 700px) {
   main > .section h2[data-rotating-title] {
     font-size: var(--titulo-solucoes-mobile, clamp(16px, 5.6vw, 40px));
-    font-family: var(--font-wordcom), Arial, sans-serif;
+    font-family: var(--fonte-titulo);
   }
 }
 
