@@ -51,12 +51,15 @@
   overflow: hidden;
 }
 
+/* Mesmo desenho da chamada da hero (hero-identidade.module.css, .chamada):
+   Lexend 700 em caixa-alta, -0.02em. */
 .palavra {
   display: inline-block;
   font-family: var(--font-titulo), var(--font-wordcom), Arial, sans-serif;
   font-size: 72px;
-  font-weight: 400;
+  font-weight: 700;
   line-height: 1;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -67,6 +70,11 @@
 
 .janela:last-child .palavra {
   transform: translateX(105%);
+}
+
+/* "Wordcom" em destaque, na cor dos destaques dos títulos (#ff5f01). */
+.destaque {
+  color: #ff5f01;
 }
 
 .titulo[data-entrou="true"] .palavra {

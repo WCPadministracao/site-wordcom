@@ -105,7 +105,7 @@ export function QuemSomos() {
             <span className={s.palavra}>A</span>
           </span>{" "}
           <span className={s.janela}>
-            <span className={s.palavra}>Wordcom</span>
+            <span className={`${s.palavra} ${s.destaque}`}>Wordcom</span>
           </span>
         </h2>
 
