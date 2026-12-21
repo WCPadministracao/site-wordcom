@@ -1,0 +1,27 @@
+/* Hero da identidade nova: a logo 3D mora dentro do círculo, à direita.
+   O lado esquerdo fica livre para o texto que o dono vai mandar. */
+
+.palco {
+  position: absolute;
+  inset: 0;
+}
+
+.logo {
+  position: absolute;
+  top: 50%;
+  right: 6vw;
+  /* A proporção do enquadramento da logo (2.05 x 1.95 unidades). */
+  aspect-ratio: 2.05 / 1.95;
+  width: min(44vw, 76svh);
+  transform: translateY(-50%);
+}
+
+/* Em tela estreita não cabem texto e logo lado a lado: a logo centraliza. */
+@media (max-width: 780px) {
+  .logo {
+    right: auto;
+    left: 50%;
+    width: min(88vw, 60svh);
+    transform: translate(-50%, -50%);
+  }
+}

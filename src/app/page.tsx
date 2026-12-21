@@ -1,6 +1,6 @@
 import { CasesCoverflow } from "@/components/cases-coverflow";
 import { FormularioContato } from "@/components/formulario-contato";
-import { HeroSequencia } from "@/components/hero-sequencia";
+import { HeroIdentidade } from "@/components/hero-identidade";
 import { MarcasMarquee } from "@/components/marcas-marquee";
 import { FooterWordcom } from "@/components/footer-wordcom";
 import { EntradaScroll } from "@/components/entrada-scroll";
@@ -199,14 +199,14 @@ export default function Home() {
           (mais abaixo nesta página) e no rodapé.
 
           O link "Pular para o conteúdo" do layout também segue funcionando:
-          o alvo #inicio mora em hero-sequencia.tsx, não aqui. */}
+          o alvo #inicio mora em hero-identidade.tsx, não aqui. */}
 
       <main>
-        {/* A hero é o filme da marca controlado pela rolagem. As frases, os
-            quadros e o motor vivem no componente; aqui só o ponto de entrada.
-            Os botões que existiam nesta dobra saíram por decisão do dono — o
-            botão flutuante do WhatsApp, mais abaixo, segue cobrindo a ação. */}
-        <HeroSequencia />
+        {/* Hero da identidade nova: a frase sobre o roxo e o círculo que se
+            abre na logo 3D. Substitui o filme de 240 quadros (HeroSequencia),
+            que segue em components/hero-sequencia.tsx para poder voltar.
+            O botão flutuante do WhatsApp, mais abaixo, segue cobrindo a ação. */}
+        <HeroIdentidade />
 
         <section className="numbers">
           <EntradaScroll destaque>
