@@ -1,9 +1,28 @@
 /* Hero da identidade nova: a logo 3D mora dentro do círculo, à direita.
    O lado esquerdo fica livre para o texto que o dono vai mandar. */
 
+/* Dentro do círculo o fundo é roxo, mas laranja sobre roxo dá 2,1:1. Um preto
+   cresce do centro da logo até cobrir a borda dela; o roxo fica no resto da
+   tela (onde entra o texto do lado esquerdo). O preto acende junto com a
+   abertura (--iris-k, do IrisScroll): fechado, o ponto na frase é roxo puro. */
 .palco {
+  --logo-x: 72%;
+  --sombra-cheia: min(25vw, 42svh);
+  --sombra-fim: min(42vw, 72svh);
   position: absolute;
   inset: 0;
+}
+
+.palco::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--logo-x) 50%,
+    #000000 0 var(--sombra-cheia),
+    transparent var(--sombra-fim)
+  );
+  opacity: var(--iris-k, 0);
 }
 
 .logo {
@@ -18,6 +37,12 @@
 
 /* Em tela estreita não cabem texto e logo lado a lado: a logo centraliza. */
 @media (max-width: 780px) {
+  .palco {
+    --logo-x: 50%;
+    --sombra-cheia: min(48vw, 33svh);
+    --sombra-fim: min(80vw, 55svh);
+  }
+
   .logo {
     right: auto;
     left: 50%;

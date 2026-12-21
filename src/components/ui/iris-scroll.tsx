@@ -11,7 +11,9 @@ import s from "./iris-scroll.module.css";
    - `inside` (fundo dentro do círculo) e `inkInside` (cor da frase dentro dele),
      no lugar do branco fixo
    - `id`, `hint` e a frase como <h1> (`heading`), para a peça servir de hero
-   - a dica de rolagem com opacidade cheia: a 0.75 ficava abaixo de 4.5:1 */
+   - a dica de rolagem com opacidade cheia: a 0.75 ficava abaixo de 4.5:1
+   - `--iris-k` (0 a 1, o quanto o círculo abriu) exposto no layer, para o
+     conteúdo de dentro acompanhar a abertura */
 
 export type IrisPhoto = { src: string; alt: string };
 
@@ -133,6 +135,8 @@ export function IrisScroll({
       const rEnd = Math.hypot(w / 2, h / 2) + 2;
       const r = r0 * (rEnd / r0) ** (k * 0.75 + k * k * 0.25);
       layer.current!.style.clipPath = `circle(${r.toFixed(2)}px at ${x.toFixed(2)}px ${y.toFixed(2)}px)`;
+      // How open the circle is (0 to 1), for whatever sits inside it to follow.
+      layer.current!.style.setProperty("--iris-k", k.toFixed(3));
       // A counter-zoom: what's inside eases back as the circle opens, about the circle's own centre, so it reads
       // as a window opening onto it rather than it being blown up.
       const img = photo.current!;
