@@ -4,16 +4,16 @@ import s from "./hero-identidade.module.css";
 
 /* Hero da identidade nova (branch identidade-nova).
 
-   A frase abre a página em laranja sobre o preto. O círculo roxo no meio dela
-   é o "ponto" de entrada: a rolagem o abre até ocupar a tela, e lá dentro está
-   a logo 3D, à direita.
+   A frase abre a página em branco sobre o preto. O círculo no meio dela é o
+   "ponto" de entrada: a rolagem o abre até ocupar a tela, e lá dentro está a
+   logo 3D, à direita.
 
    Papel das cores, decidido pelo dono:
-   - #000000 preto: chão da frase
-   - #ff5f01 laranja: a frase (sobre o preto: 6,9:1) e a logo
-   - #8f26c1 roxo: dentro do círculo. A logo laranja sobre roxo puro daria
-     2,1:1, então o roxo escurece até o preto atrás dela (hero-identidade.module.css)
-   - #eeeeee claro: a frase onde o círculo passa (sobre o roxo: 5,6:1)
+   - #000000 preto: chão da frase e dentro do círculo
+   - #eeeeee claro: a frase (sobre o preto: 18:1)
+   - #ff5f01 laranja: a logo (sobre o preto: 6,9:1) e o contorno do círculo.
+     Como chão e interior são pretos, sem o contorno o círculo sumiria.
+   - o fundo roxo atrás da logo saiu, por decisão do dono
 
    O alvo do "Pular para o conteúdo" (#inicio) mora aqui, como morava na hero
    antiga. */
@@ -25,9 +25,10 @@ export function HeroIdentidade() {
       heading
       text="Viva a experiência de ser Wordcom"
       ground="#000000"
-      ink="#ff5f01"
-      inside="#8f26c1"
+      ink="#eeeeee"
+      inside="#000000"
       inkInside="#eeeeee"
+      ring="#ff5f01"
       length={2}
       media={
         <div className={s.palco}>

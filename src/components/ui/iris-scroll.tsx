@@ -13,7 +13,10 @@ import s from "./iris-scroll.module.css";
    - `id`, `hint` e a frase como <h1> (`heading`), para a peça servir de hero
    - a dica de rolagem com opacidade cheia: a 0.75 ficava abaixo de 4.5:1
    - `--iris-k` (0 a 1, o quanto o círculo abriu) exposto no layer, para o
-     conteúdo de dentro acompanhar a abertura */
+     conteúdo de dentro acompanhar a abertura
+   - `ring`: um contorno no círculo, para quando o chão e o interior têm a
+     mesma cor e o círculo sumiria. É um SVG que segue o mesmo centro e raio
+     do recorte; o traço não escala com a abertura */
 
 export type IrisPhoto = { src: string; alt: string };
 
@@ -36,6 +39,8 @@ type Props = {
   /** The colour inside the circle, and the text colour where the circle passes. */
   inside?: string;
   inkInside?: string;
+  /** Colour of an outline around the circle; none when omitted. */
+  ring?: string;
   /** Font weight of the line. */
   weight?: number;
   /** Render the line as the page's <h1>. */
@@ -65,6 +70,7 @@ export function IrisScroll({
   ink = "#151515",
   inside = "#000000",
   inkInside = "#ffffff",
+  ring,
   weight = 600,
   heading = false,
   hint = "Role",
@@ -78,6 +84,7 @@ export function IrisScroll({
   const photo = useRef<HTMLDivElement>(null);
   const lines = useRef<(HTMLElement | null)[]>([]);
   const hintRef = useRef<HTMLParagraphElement>(null);
+  const ringRef = useRef<SVGCircleElement>(null);
   const [arrived, setArrived] = useState(false);
   const words = text.split(" ");
   const slot = clamp(at ?? words.length - 1, 0, words.length);
@@ -137,6 +144,12 @@ export function IrisScroll({
       layer.current!.style.clipPath = `circle(${r.toFixed(2)}px at ${x.toFixed(2)}px ${y.toFixed(2)}px)`;
       // How open the circle is (0 to 1), for whatever sits inside it to follow.
       layer.current!.style.setProperty("--iris-k", k.toFixed(3));
+      const c = ringRef.current;
+      if (c) {
+        c.setAttribute("cx", x.toFixed(2));
+        c.setAttribute("cy", y.toFixed(2));
+        c.setAttribute("r", r.toFixed(2));
+      }
       // A counter-zoom: what's inside eases back as the circle opens, about the circle's own centre, so it reads
       // as a window opening onto it rather than it being blown up.
       const img = photo.current!;
@@ -222,6 +235,11 @@ export function IrisScroll({
           </div>
           {line(1)}
         </div>
+        {ring && (
+          <svg aria-hidden="true" className={s.ring}>
+            <circle ref={ringRef} cx="50%" cy="50%" r="0" fill="none" stroke={ring} strokeWidth={2} />
+          </svg>
+        )}
         <p ref={hintRef} aria-hidden="true" className={s.hint} style={{ color: ink }}>
           {hint}
         </p>

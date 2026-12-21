@@ -69,6 +69,16 @@
   animation: iris-pop 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.55s backwards;
 }
 
+.ring {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: iris-pop 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.55s backwards;
+}
+
 .media {
   position: absolute;
   inset: 0;
@@ -147,7 +157,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .rise,
-  .layer {
+  .layer,
+  .ring {
     animation: none;
   }
 
