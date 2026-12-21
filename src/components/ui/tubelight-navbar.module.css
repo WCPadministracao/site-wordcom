@@ -155,7 +155,9 @@
 
 /* o halo. O original empilhava três divs com blur de raios diferentes; um
    gradiente radial faz o mesmo com um elemento, e sem três camadas de blur
-   para o navegador compor a cada quadro do deslize. */
+   para o navegador compor a cada quadro do deslize.
+   Identidade nova: o halo acompanha o tracinho em laranja #ff5f01 (antes
+   magenta e roxo), nas mesmas opacidades. */
 .facho {
   position: absolute;
   top: -22px;
@@ -166,8 +168,8 @@
   pointer-events: none;
   background: radial-gradient(
     50% 60% at 50% 100%,
-    #e0479a52,
-    #a855f726 45%,
+    #ff5f0152,
+    #ff5f0126 45%,
     transparent 72%
   );
 }
