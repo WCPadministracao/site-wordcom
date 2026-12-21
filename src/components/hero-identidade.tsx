@@ -36,7 +36,18 @@ export function HeroIdentidade() {
         </div>
       }
     >
-      {/* Lado esquerdo: o texto que o dono vai mandar entra aqui. */}
+      {/* Lado esquerdo, ao lado da logo. Aparece quando o círculo termina de
+          abrir (o IrisScroll anima h2 na chegada).
+          Decisões do dono, registradas porque o piso recusa por padrão:
+          - caixa-alta: o texto fica em sentence case no HTML e vira maiúsculo
+            no CSS, para leitor de tela não soletrar
+          - "hub" e "comunicação" em destaque, em laranja #ff5f01 (6,9:1 no preto) */}
+      <div className={s.lado}>
+        <h2 className={s.chamada}>
+          Um <em className={s.destaque}>hub</em> de{" "}
+          <em className={s.destaque}>comunicação</em> completo
+        </h2>
+      </div>
     </IrisScroll>
   );
 }

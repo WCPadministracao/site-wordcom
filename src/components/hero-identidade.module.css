@@ -16,12 +16,53 @@
   transform: translateY(-50%);
 }
 
-/* Em tela estreita não cabem texto e logo lado a lado: a logo centraliza. */
+/* A chamada ocupa a metade esquerda; a logo começa em 50vw. */
+.lado {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 50vw;
+  display: flex;
+  align-items: center;
+  padding-left: 6vw;
+  padding-right: 3vw;
+}
+
+.chamada {
+  margin: 0;
+  max-width: 12ch;
+  color: #eeeeee;
+  font-size: clamp(2.2rem, 4.6vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.destaque {
+  font-style: normal;
+  color: #ff5f01;
+}
+
+/* Em tela estreita não cabem texto e logo lado a lado: a logo sobe e a
+   chamada vai para baixo dela. */
 @media (max-width: 780px) {
   .logo {
+    top: 38%;
     right: auto;
     left: 50%;
-    width: min(88vw, 60svh);
+    width: min(88vw, 52svh);
     transform: translate(-50%, -50%);
+  }
+
+  .lado {
+    inset: auto 0 0 0;
+    width: auto;
+    padding: 0 6vw max(10svh, calc(env(safe-area-inset-bottom) + 32px));
+  }
+
+  .chamada {
+    max-width: 14ch;
+    font-size: clamp(2rem, 9vw, 3rem);
   }
 }
