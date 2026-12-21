@@ -39,7 +39,8 @@
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  margin: 0;
+  /* Os 96px da referência viram o mínimo entre título e faixa. */
+  margin: 0 0 96px;
   font-size: inherit;
 }
 
@@ -79,7 +80,9 @@
   flex-flow: row;
   gap: 0;
   width: max-content;
-  margin: 96px 0 0;
+  /* Sem as fotos, a faixa ficava no alto e deixava a metade de baixo vazia:
+     margens automáticas a centralizam no espaço que sobra abaixo do título. */
+  margin: auto 0;
   padding: 0;
   list-style: none;
   will-change: transform;
@@ -165,8 +168,8 @@
     align-self: flex-end;
   }
 
-  .faixa {
-    margin-top: 40px;
+  .titulo {
+    margin-bottom: 40px;
   }
 
   .etapa {
