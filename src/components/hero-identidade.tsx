@@ -1,6 +1,13 @@
+import { Lexend } from "next/font/google";
 import { IrisScroll } from "@/components/ui/iris-scroll";
 import { LogoWordcom3D } from "@/components/ui/logo-wordcom-3d";
 import s from "./hero-identidade.module.css";
+
+/* Lexend nas frases da hero, escolhida pelo dono no lugar da Franie (que só
+   existe como licença paga). Via next/font: self-hosted, com preload, e o
+   latin-ext cobre os acentos. Aplicada na seção inteira, as duas frases e a
+   dica "Role" herdam. O resto do site segue em Montserrat. */
+const lexend = Lexend({ subsets: ["latin", "latin-ext"], display: "swap" });
 
 /* Hero da identidade nova (branch identidade-nova).
 
@@ -22,6 +29,7 @@ export function HeroIdentidade() {
   return (
     <IrisScroll
       id="inicio"
+      className={lexend.className}
       heading
       text="Viva a experiência de ser Wordcom"
       ground="#000000"
