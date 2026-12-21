@@ -9,5 +9,5 @@ const projects = [
 ];
 
 export function ImagesScrollingAnimation() {
-  return <WorksWheel items={projects} logoSrc="/marca/polvo-plataformas-transparente.png" />;
+  return <WorksWheel items={projects} logoSrc="/marca/polvo-laranja.png" />;
 }
