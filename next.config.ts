@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
-    "/api/lead": ["./public/marca/wordcom-logo.png"],
+    "/api/lead": ["./public/marca/logo-polvo-wordcom.png"],
   },
 };
 

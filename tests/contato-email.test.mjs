@@ -23,11 +23,11 @@ test('logo segue incorporada ao MIME sem acesso externo ou envio SMTP', async ()
   const email = montarEmailContato(resultado.contato);
   assert.ok(email.html.includes(`src="cid:${LOGO_CONTATO_CID}"`));
   assert.ok(email.html.includes('mailto:visitante%40example.com'));
-  const logo = await readFile(new URL('../public/marca/wordcom-logo.png', import.meta.url));
+  const logo = await readFile(new URL('../public/marca/logo-polvo-wordcom.png', import.meta.url));
   const transporte = nodemailer.createTransport({ streamTransport: true, buffer: true, disableFileAccess: true, disableUrlAccess: true });
   const resultadoMime = await transporte.sendMail({
     from: 'site@wordcom.com.br', to: 'destinatario@example.com', ...email,
-    attachments: [{ filename: 'wordcom-logo.png', content: logo, contentType: 'image/png', cid: LOGO_CONTATO_CID, contentDisposition: 'inline' }],
+    attachments: [{ filename: 'logo-polvo-wordcom.png', content: logo, contentType: 'image/png', cid: LOGO_CONTATO_CID, contentDisposition: 'inline' }],
   });
   const mime = resultadoMime.message.toString();
   assert.ok(mime.includes(`Content-ID: <${LOGO_CONTATO_CID}>`));
