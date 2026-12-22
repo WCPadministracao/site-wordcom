@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { House, Users, Lightbulb, Star, FolderKanban } from "lucide-react";
+import { House, Users, Lightbulb, Star, FolderKanban, ClipboardList } from "lucide-react";
 import { NavBar, type NavItem } from "@/components/ui/tubelight-navbar";
 
 /* Invólucro com as seções deste site.
@@ -24,10 +24,13 @@ import { NavBar, type NavItem } from "@/components/ui/tubelight-navbar";
 
 const SECOES: NavItem[] = [
   { name: "Home", hash: "#inicio", icon: House, imageSrc: "/marca/polvo-laranja.png" },
-  { name: "Quem Somos", hash: "#quem-somos", icon: Users },
+  { name: "A Wordcom", hash: "#quem-somos", icon: Users },
   { name: "Soluções", hash: "#solucoes", icon: Lightbulb },
   { name: "Cases", hash: "#cases", icon: Star },
   { name: "Projetos", hash: "#projetos", icon: FolderKanban },
+  // Leva direto ao formulário (seção #contato). No desktop aparece "Contato";
+  // no celular, o ícone de formulário (decisão do dono).
+  { name: "Contato", hash: "#contato", icon: ClipboardList },
 ];
 
 /* Rotas que não recebem a barra.

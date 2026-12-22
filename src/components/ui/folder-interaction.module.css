@@ -8,8 +8,9 @@
 .front { position: absolute; left: 0; right: 0; bottom: 0; height: 172px; z-index: 2; border: 0; cursor: pointer; transform-origin: bottom center; color: #f9f9f9; background: transparent; }
 .flap { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 8px 12px #0004); }
 .flap path { fill: #2d2535e8; stroke: #ffffff38; stroke-width: 0.7; }
-.folderLabel { position: absolute; inset: 52px 20px 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.folderLabel img { width: 120px; height: auto; }
+.folderLabel { position: absolute; inset: 48px 20px 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+/* Logo nova (polvo + wordcom): 76px para o nome dentro dela ainda ser lido. */
+.folderLabel img { width: 76px; height: auto; }
 .folderLabel > span { font-size: 12px; line-height: 1.4; }
 .folderLabel small { color: #ffbb7a; font-size: 11px; }
 .documents { list-style: none; padding: 0; margin: 24px 0 0; border-top: 1px solid #ffffff24; }

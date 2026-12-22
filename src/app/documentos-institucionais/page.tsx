@@ -15,7 +15,7 @@ export default function DocumentosInstitucionais() {
   return (
     <>
       <header className="institutionalHeader">
-        <Link href="/" aria-label="WordCom: voltar ao site"><Image src="/marca/wordcom-logo.png" alt="WordCom" width={180} height={75} priority /></Link>
+        <Link href="/" aria-label="WordCom: voltar ao site"><Image src="/marca/logo-polvo-wordcom.png" alt="WordCom" width={1005} height={914} sizes="80px" priority /></Link>
         <Link href="/" className="institutionalBack"><ArrowLeft size={18} aria-hidden="true" />Voltar ao site</Link>
       </header>
       <main id="inicio" tabIndex={-1} className={styles.preview}>

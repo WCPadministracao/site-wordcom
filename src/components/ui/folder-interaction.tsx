@@ -65,7 +65,7 @@ export default function FolderInteraction() {
               <path d="M13 1H105C109 1 112 3 114 6L133 35C136 40 141 43 147 43H226C233 43 237 49 235 55L225 114C224 119 220 122 215 122H22C17 122 13 119 12 114L1 12C0 5 5 1 13 1Z" />
             </svg>
             <span className={styles.folderLabel}>
-              <Image src="/marca/wordcom-logo.png" alt="" width={140} height={58} />
+              <Image src="/marca/logo-polvo-wordcom.png" alt="" width={1005} height={914} sizes="76px" />
               <span>Documentos institucionais</span>
               <small>{documents.length} PDFs</small>
             </span>

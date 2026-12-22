@@ -19,16 +19,17 @@ import s from "./quem-somos.module.css";
 
    prefers-reduced-motion: nada prende nem desliza; as etapas viram uma grade. */
 
+// Ordem definida pelo dono. A quebra de linha (\n) separa as duas linhas
+// do nome, como no desenho da referência.
 const ETAPAS = [
-  "Estratégia + Execução\nno mesmo time",
-  "Assessoria\nde Imprensa",
-  "Eventos",
-  "Sites, Landing Pages\ne SEO",
-  "Gestão de\nRedes Sociais",
-  "Produção\nAudiovisual",
-  "Branding",
-  "Tráfego\nPago",
+  "Agência de\nPublicidade",
   "Marketing\nDigital",
+  "Tráfego\nPago",
+  "Branding",
+  "Sites, Landing Pages,\nSEO",
+  "Produção de filmes\npublicitários",
+  "Eventos",
+  "Assessoria\nde Imprensa",
 ];
 
 export function QuemSomos() {

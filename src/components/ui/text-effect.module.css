@@ -1,0 +1,16 @@
+/* Classes do TextEffect. O original usava utilitários Tailwind, que este
+   projeto não gera a partir do código (ver iris-scroll.module.css). */
+
+.raiz {
+  white-space: pre-wrap;
+}
+
+.bloco {
+  display: block;
+}
+
+/* Palavra, ou letra, como bloco: anima sozinha e não quebra no meio. */
+.peca {
+  display: inline-block;
+  white-space: pre;
+}

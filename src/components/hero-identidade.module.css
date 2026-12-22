@@ -1,4 +1,4 @@
-/* Hero da identidade nova: a logo 3D mora dentro do círculo, à direita.
+/* Hero da identidade nova: a logo giratória mora dentro do círculo, à direita.
    O lado esquerdo fica livre para o texto que o dono vai mandar. */
 
 /* Lexend, a fonte dos títulos (declarada no layout como --font-titulo).
@@ -12,12 +12,19 @@
   inset: 0;
 }
 
+/* Camada da chamada no parallax da saída: do tamanho da tela, como o .palco,
+   para o yPercent dar o mesmo deslocamento em qualquer tela. */
+.camada {
+  position: absolute;
+  inset: 0;
+}
+
 .logo {
   position: absolute;
   top: 50%;
   right: 6vw;
-  /* A proporção do enquadramento da logo (2.05 x 1.95 unidades). */
-  aspect-ratio: 2.05 / 1.95;
+  /* A logo giratória é quadrada (viewBox 840 x 840). */
+  aspect-ratio: 1;
   width: min(44vw, 76svh);
   transform: translateY(-50%);
 }
@@ -50,8 +57,14 @@
   color: #ff5f01;
 }
 
-/* Em tela estreita não cabem texto e logo lado a lado: a logo sobe e a
-   chamada vai para baixo dela. */
+/* Chamada: no desktop vale o h2 de sempre; a versão animada (TextEffect)
+   é só do celular. */
+.chamadaMobile {
+  display: none;
+}
+
+/* Em tela estreita não cabem texto e logo lado a lado: a logo sobe, com
+   destaque, e a chamada vai para baixo dela, centralizada (decisão do dono). */
 @media (max-width: 780px) {
   .logo {
     top: 38%;
@@ -64,11 +77,28 @@
   .lado {
     inset: auto 0 0 0;
     width: auto;
+    justify-content: center;
     padding: 0 6vw max(10svh, calc(env(safe-area-inset-bottom) + 32px));
+    text-align: center;
   }
 
   .chamada {
     max-width: 14ch;
+    margin-inline: auto;
     font-size: clamp(2rem, 9vw, 3rem);
+  }
+
+  .soDesktop {
+    display: none;
+  }
+
+  /* O IrisScroll sobe e acende todo h2 do bloco de saída na chegada; aqui
+     quem anima é o TextEffect, então essa entrada sai. (.lado .chamadaMobile
+     vence o seletor do IrisScroll por especificidade.) */
+  .lado .chamadaMobile {
+    display: block;
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

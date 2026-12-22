@@ -1,0 +1,23 @@
+/* O tamanho vem de quem usa a logo. */
+.logo {
+  display: block;
+  overflow: visible;
+}
+
+.anel {
+  transform-origin: 0 0;
+  animation: girar 28s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Movimento reduzido: o anel fica parado. */
+@media (prefers-reduced-motion: reduce) {
+  .anel {
+    animation: none;
+  }
+}

@@ -1,0 +1,430 @@
+/* Pushpin Tear Footer: as regras do original (que vinham numa string em
+   <style>), num CSS Module. Mesmas curvas, tempos e quadros-chave. Hovers
+   só com mouse (piso do projeto). */
+
+.tpf {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Posições no papel, na altura do original (0 a 1); --tpf-fundo é a
+     altura do papel abaixo do conteúdo, nas mesmas unidades. */
+  --tpf-y-pin: 0.64;
+  --tpf-y-brand: 0.67;
+  --tpf-y-side: 0.79;
+  --tpf-x-0: 14%;
+  --tpf-x-1: 86%;
+  --tpf-fundo: 0.62;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--tpf-sheet);
+  color: var(--tpf-on-sheet);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.tpf *,
+.tpf *::before,
+.tpf *::after {
+  box-sizing: border-box;
+}
+
+.tpf :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  display: block;
+  max-width: none;
+  pointer-events: none;
+}
+
+.isHit .sheetG {
+  animation: tpf-hit 0.32s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+.sheetFill {
+  fill: var(--tpf-sheet);
+}
+
+.paperFill {
+  fill: var(--tpf-paper);
+}
+
+.rimFill {
+  fill: var(--tpf-rim);
+}
+
+.z {
+  position: absolute;
+  z-index: 2;
+}
+
+.ink {
+  color: var(--tpf-on-paper);
+}
+
+/* O conteúdo da folha, em fluxo, acima do rasgo. */
+.conteudo {
+  position: relative;
+  z-index: 2;
+}
+
+/* Montagem: o conteúdo da folha, depois o que está impresso no papel
+   (translate, para os transforms de centralização sobreviverem). */
+.h {
+  transition:
+    opacity 0.7s var(--ease),
+    translate 0.8s var(--ease),
+    filter 0.7s var(--ease);
+  transition-delay: calc(var(--i, 0) * 45ms);
+}
+
+.tpf:not(.s1) .h {
+  opacity: 0;
+  translate: 0 10px;
+  filter: blur(6px);
+}
+
+.p {
+  transition:
+    opacity 0.8s var(--ease),
+    translate 0.9s var(--ease),
+    filter 0.8s var(--ease);
+  transition-delay: calc(480ms + var(--i, 0) * 70ms);
+}
+
+.tpf:not(.s3) .p {
+  opacity: 0;
+  translate: 0 18px;
+  filter: blur(8px);
+  transition-delay: 0s;
+}
+
+/* ---------- alfinete ---------- */
+
+.pin {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  width: 76px;
+  height: 152px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  transform: translate(-50%, -100%);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.pin:focus-visible {
+  outline-offset: 6px;
+}
+
+.tilt {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  transform: rotate(calc(5deg + var(--tilt, 0deg)));
+  transition: transform 0.7s var(--ease);
+}
+
+.drop,
+.body {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+}
+
+.body {
+  transition: transform 0.32s var(--ease);
+}
+
+.pinSvg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  overflow: visible;
+}
+
+.shadow {
+  position: absolute;
+  right: 50%;
+  bottom: -0.5%;
+  width: 150%;
+  height: 24%;
+  transform-origin: 100% 50%;
+  transform: rotate(16deg);
+  transition:
+    transform 0.45s var(--ease),
+    opacity 0.45s;
+}
+
+.shadow::before,
+.shadow::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.shadow::before {
+  right: 0;
+  width: 100%;
+  height: 24%;
+  background: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.26) 60%, rgb(0 0 0 / 0.42));
+  filter: blur(2px);
+}
+
+.shadow::after {
+  left: -6%;
+  width: 60%;
+  height: 100%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.22), transparent);
+  filter: blur(3px);
+}
+
+.tpf:not(.s2) .pin {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.s2 .drop {
+  animation: tpf-drop 0.62s cubic-bezier(0.5, 0, 0.75, 0) both;
+}
+
+.s2 .shadow {
+  animation: tpf-shade 0.62s cubic-bezier(0.5, 0, 0.75, 0) both;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pin:hover .body {
+    transform: translateY(-3%);
+  }
+
+  .pin:hover .shadow {
+    transform: rotate(16deg) translateX(-5%) scaleX(1.06);
+  }
+}
+
+.pin[data-pin="lift"] .body {
+  transform: translateY(-22%) rotate(-10deg);
+  transition-duration: 0.3s;
+}
+
+.pin[data-pin="lift"] .shadow {
+  transform: rotate(16deg) translateX(-26%) scale(1.25);
+  opacity: 0.55;
+}
+
+.pin[data-pin="stab"] .body {
+  animation: tpf-stab 0.42s cubic-bezier(0.55, 0, 0.8, 0.2) both;
+}
+
+/* ---------- o que está impresso no papel ---------- */
+
+.brand {
+  left: 50%;
+  display: grid;
+  justify-items: stretch;
+  width: max-content;
+  transform: translateX(-50%);
+}
+
+.eye {
+  padding: 0 0.2em 0 0.5em;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.word {
+  display: block;
+  overflow: hidden;
+  padding: 0 0.04em 0.14em;
+  white-space: nowrap;
+}
+
+.word > span {
+  position: relative;
+  display: block;
+  transition: transform 1s var(--ease) 0.5s;
+}
+
+.word > span::after {
+  content: "";
+  position: absolute;
+  left: 0.02em;
+  right: 0.04em;
+  bottom: -0.02em;
+  height: max(2px, 0.045em);
+  background: currentColor;
+  transform-origin: 0 50%;
+  transition:
+    transform 0.9s var(--ease) 1.05s,
+    height 0.3s var(--ease);
+}
+
+.tpf:not(.s3) .word > span {
+  transform: translateY(125%);
+  transition-delay: 0s;
+}
+
+.tpf:not(.s3) .word > span::after {
+  transform: scaleX(0);
+  transition-delay: 0s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .word:hover > span::after {
+    height: max(4px, 0.075em);
+  }
+}
+
+.side {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  font-size: 15px;
+  transform: translateX(-50%);
+}
+
+.foot {
+  left: 0;
+  right: 0;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5em;
+  padding: 0 6vw;
+  font-size: 15px;
+}
+
+/* ---------- tablet ----------
+   Papel um pouco mais alto (as laterais quebram em duas linhas) e a linha
+   de baixo termina antes do botão flutuante do WhatsApp. */
+@media (max-width: 1100px) {
+  .tpf {
+    --tpf-fundo: 0.7;
+  }
+
+  .foot {
+    padding-right: calc(6vw + 72px);
+  }
+}
+
+/* ---------- celular (data-tamanho vem do JS, junto da escala da crista) ----------
+   A marca ocupa quase a largura toda: desce para baixo do alfinete, onde a
+   crista já ficou para trás, e as laterais vão para uma linha abaixo dela.
+   A linha de baixo empilha, centralizada, acima da área de gestos. */
+.tpf[data-tamanho="celular"] {
+  --tpf-y-pin: 0.68;
+  --tpf-y-brand: 0.74;
+  --tpf-y-side: 1;
+  --tpf-x-0: 27%;
+  --tpf-x-1: 73%;
+  --tpf-fundo: 1.24;
+}
+
+.tpf[data-tamanho="celular"] .pin {
+  width: 56px;
+  height: 112px;
+}
+
+.tpf[data-tamanho="celular"] .eye {
+  font-size: 16px;
+}
+
+.tpf[data-tamanho="celular"] .foot {
+  /* 88px: a faixa de baixo fica livre para o botão flutuante do WhatsApp
+     (56px a 16px da borda), que senão cobriria o copyright. */
+  bottom: calc(88px + env(safe-area-inset-bottom));
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 0 20px;
+  text-align: center;
+}
+
+@keyframes tpf-hit {
+  0% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(2px);
+  }
+  60% {
+    transform: translateY(-0.5px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes tpf-drop {
+  0% {
+    transform: translateY(-62vh) rotate(-28deg) scale(1.5);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(0) rotate(3deg) scale(1);
+  }
+  90% {
+    transform: scale(1.04, 0.95);
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes tpf-shade {
+  0% {
+    transform: rotate(16deg) translateX(-60%) scale(2.4);
+    opacity: 0;
+  }
+  80% {
+    transform: rotate(16deg);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(16deg);
+    opacity: 1;
+  }
+}
+
+@keyframes tpf-stab {
+  0% {
+    transform: translateY(-22%) rotate(-10deg);
+  }
+  70% {
+    transform: translateY(1.5%) rotate(1deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tpf *,
+  .tpf *::before,
+  .tpf *::after {
+    animation: none !important;
+    transition-duration: 0.01s !important;
+    transition-delay: 0s !important;
+  }
+}

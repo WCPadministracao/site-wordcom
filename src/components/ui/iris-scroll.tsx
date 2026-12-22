@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { CursorTexto, graphemes, useTextType, type PosicaoCursor, type TextTypeOpcoes } from "./text-type";
 import s from "./iris-scroll.module.css";
 
 /* IrisScroll (21st.dev), integrado ao projeto. O motor de rolagem é o
@@ -16,7 +17,13 @@ import s from "./iris-scroll.module.css";
      conteúdo de dentro acompanhar a abertura
    - `ring`: um contorno no círculo, para quando o chão e o interior têm a
      mesma cor e o círculo sumiria. É um SVG que segue o mesmo centro e raio
-     do recorte; o traço não escala com a abertura */
+     do recorte; o traço não escala com a abertura
+   - `typing`: a frase é digitada (motor do TextType, ver text-type.tsx).
+     A frase ocupa o espaço inteiro desde o começo, com as letras por digitar
+     invisíveis no lugar, e cursor e erro de digitação são desenhados por cima.
+     Assim a bolinha, medida no layout a cada quadro, não sai do lugar e a
+     rolagem não muda. As duas cópias da frase leem o mesmo estado e andam
+     juntas. Com movimento reduzido, a frase aparece inteira, como antes. */
 
 export type IrisPhoto = { src: string; alt: string };
 
@@ -47,6 +54,8 @@ type Props = {
   heading?: boolean;
   /** The scroll hint under the line. */
   hint?: string;
+  /** Types the line out (TextType engine). The circle stays where it is. */
+  typing?: TextTypeOpcoes;
   id?: string;
   className?: string;
 };
@@ -74,6 +83,7 @@ export function IrisScroll({
   weight = 600,
   heading = false,
   hint = "Role",
+  typing,
   id,
   className = "",
 }: Props) {
@@ -88,6 +98,57 @@ export function IrisScroll({
   const [arrived, setArrived] = useState(false);
   const words = text.split(" ");
   const slot = clamp(at ?? words.length - 1, 0, words.length);
+
+  // Digitação: só com `typing` e sem movimento reduzido. `quieto` começa
+  // falso para a frase já nascer pronta para digitar, sem piscar inteira antes.
+  const [quieto, setQuieto] = useState(false);
+  useEffect(() => {
+    const q = matchMedia("(prefers-reduced-motion: reduce)");
+    const ler = () => setQuieto(q.matches);
+    ler();
+    q.addEventListener("change", ler);
+    return () => q.removeEventListener("change", ler);
+  }, []);
+  const digitando = !!typing && !quieto;
+  const { chars, shown, typo } = useTextType(text, typing ?? {}, digitando);
+  // Letras de cada cópia, pelo índice na frase, para medir onde vai o cursor.
+  const letras = useRef<(HTMLSpanElement | null)[][]>([[], []]);
+  const erros = useRef<(HTMLSpanElement | null)[]>([]);
+  // Onde a palavra i começa na frase (palavras separadas por um espaço).
+  const letrasDe = words.map((w) => graphemes(w));
+  const inicio = letrasDe.map((_, i) => letrasDe.slice(0, i).reduce((n, w) => n + w.length + 1, 0));
+
+  // A letra que acabou de aparecer entra com o "fade" do TextType.
+  const aparecer = useCallback((el: HTMLSpanElement | null) => {
+    el?.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 360, easing: "cubic-bezier(0.25, 1, 0.5, 1)" });
+  }, []);
+
+  // Posição do cursor na cópia: antes da próxima letra, depois do erro em curso.
+  const medir = (copy: number): PosicaoCursor | null => {
+    const lista = letras.current[copy];
+    const total = chars.length;
+    let x: number, y: number, h: number;
+    const prox = shown < total ? lista[shown] : null;
+    if (prox) {
+      x = prox.offsetLeft;
+      y = prox.offsetTop;
+      h = prox.offsetHeight;
+    } else {
+      const ult = lista[total - 1];
+      if (!ult) return null;
+      x = ult.offsetLeft + ult.offsetWidth;
+      y = ult.offsetTop;
+      h = ult.offsetHeight;
+    }
+    const erro = erros.current[copy];
+    if (erro) {
+      erro.style.transform = `translate(${x}px, ${y}px)`;
+      x += erro.offsetWidth;
+    }
+    // A caixa medida é a da letra inteira (~1,25em); a barra do TextType tem
+    // 1,1em. Encolhe para 88% e centraliza.
+    return { x, y: y + h * 0.06, h: h * 0.88 };
+  };
 
   useEffect(() => {
     const el = host.current!;
@@ -194,7 +255,14 @@ export function IrisScroll({
         className={s.line}
         style={{ color: copy === 0 ? ink : inkInside }}
       >
-        <span className={s.lineText} style={{ fontWeight: weight }}>
+        {/* Digitando, as letras à mostra mudam a cada tecla: o leitor de tela
+            lê a frase inteira daqui, e não o desenho. */}
+        {digitando && copy === 0 && <span className={s.srOnly}>{text}</span>}
+        <span
+          className={digitando ? `${s.lineText} ${s.digitando}` : s.lineText}
+          style={{ fontWeight: weight }}
+          aria-hidden={(digitando && copy === 0) || undefined}
+        >
           {words.map((word, i) => (
             <span key={i}>
               {i === slot && (
@@ -203,13 +271,72 @@ export function IrisScroll({
                 </>
               )}
               <span className={s.word}>
-                <span className={s.rise} style={{ animationDelay: `${0.15 + i * 0.06}s` }}>
-                  {word}
-                </span>
+                {digitando ? (
+                  // Mesmo bloco da palavra, sem a subida: quem entra é cada letra.
+                  // A letra por digitar fica invisível no lugar, e o layout (e a
+                  // bolinha) não muda. A chave troca ao aparecer, para o fade rodar.
+                  <span className={s.rise} style={{ animation: "none" }}>
+                    {letrasDe[i].map((ch, k) => {
+                      const n = inicio[i] + k;
+                      const visivel = n < shown;
+                      return (
+                        <span
+                          key={visivel ? `v${n}` : `o${n}`}
+                          ref={(el) => {
+                            letras.current[copy][n] = el;
+                            if (visivel && el && !el.dataset.vista) {
+                              el.dataset.vista = "1";
+                              aparecer(el);
+                            }
+                          }}
+                          className={visivel ? undefined : s.oculta}
+                        >
+                          {ch}
+                        </span>
+                      );
+                    })}
+                  </span>
+                ) : (
+                  <span className={s.rise} style={{ animationDelay: `${0.15 + i * 0.06}s` }}>
+                    {word}
+                  </span>
+                )}
               </span>
-              {i < words.length - 1 ? " " : null}
+              {i < words.length - 1 ? (
+                digitando ? (
+                  <span
+                    ref={(el) => {
+                      letras.current[copy][inicio[i] + letrasDe[i].length] = el;
+                    }}
+                    className={inicio[i] + letrasDe[i].length < shown ? undefined : s.oculta}
+                  >
+                    {" "}
+                  </span>
+                ) : (
+                  " "
+                )
+              ) : null}
             </span>
           ))}
+          {digitando && (
+            <>
+              {/* Erro em curso: por cima da próxima letra, sem ocupar espaço. */}
+              <span
+                ref={(el) => {
+                  erros.current[copy] = el;
+                }}
+                className={s.erro}
+              >
+                {typo.join("")}
+              </span>
+              <CursorTexto
+                medir={() => medir(copy)}
+                versao={shown * 10 + typo.length}
+                cor={typing?.cursorColor}
+                piscada={typing?.cursorBlinkDuration}
+              />
+            </>
+          )}
           {slot >= words.length && (
             <>
               {" "}

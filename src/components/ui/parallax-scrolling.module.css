@@ -1,0 +1,5 @@
+/* O site tem `html { scroll-behavior: smooth }`, que briga com o Lenis.
+   Desliga só enquanto o Lenis está ativo. */
+:global(html.lenis-smooth) {
+  scroll-behavior: auto !important;
+}

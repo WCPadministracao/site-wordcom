@@ -27,8 +27,6 @@
 
 /* Secoes em tela cheia, com faixa de indicadores compacta abaixo da hero. */
 @import "./secoes.css";
-/* Rodape institucional: marca, navegacao, solucoes e contato com leitura clara. */
-@import "./footer-wordcom.css";
 /* Fundo institucional estatico apenas nas quatro secoes escolhidas. */
 @import "./fundos-institucionais.css";
 /* Entradas locais com Motion; hero e pilha de projetos preservam seus motores. */

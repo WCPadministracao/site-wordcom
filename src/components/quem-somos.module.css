@@ -1,7 +1,7 @@
 /* Quem somos — medidas da seção "Nosso processo" do tarqstudio.com, lidas no
    navegador, com a paleta e as fontes da identidade nova:
    título 72px (40px até 1024), número 48px, nome da etapa 24px em caixa-alta,
-   etapa de 700px, faixa a 96px do título, régua de 34px com fio 1px a 17%.
+   etapa do tamanho do nome + 72px de respiro (era 700px), faixa a 96px do título, régua de 34px com fio 1px a 17%.
    Lá o fundo é claro; aqui a seção é transparente sobre o fundo do site, e o
    texto é #eeeeee. Título e números em Lexend (--font-titulo), nomes das
    etapas em Montserrat, como os dois papéis da referência. */
@@ -100,7 +100,14 @@
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
-  width: 700px;
+  /* Etapa do tamanho do próprio nome + um respiro fixo até o próximo número
+     (antes, 700px fixos). Encurta a faixa e, com ela, a rolagem, que é 1px
+     por 1px do que a faixa excede a tela. A régua corre na largura toda, então
+     o fio segue contínuo entre as etapas. Decisão do dono: números mais perto. */
+  width: max-content;
+  min-width: 280px;
+  padding-right: 72px;
+  box-sizing: border-box;
 }
 
 .cabeca {
@@ -123,7 +130,9 @@
   font-family: var(--font-wordcom), Arial, sans-serif;
   font-size: 24px;
   font-weight: 400;
-  line-height: 0.87;
+  /* 0.87 da referência fazia o Ç de "PRODUÇÃO" encostar no acento de
+     "PUBLICITÁRIOS" na linha de baixo. */
+  line-height: 1.05;
   text-transform: uppercase;
   white-space: pre-line;
 }
@@ -166,23 +175,16 @@
     padding: 104px 16px 40px;
   }
 
+  /* As duas palavras na mesma linha, como no desktop (decisão do dono; antes
+     empilhavam em degrau). */
   .titulo {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 28px;
-  }
-
-  .titulo .janela:last-child {
-    align-self: flex-end;
-  }
-
-  .titulo {
+    align-items: baseline;
     margin-bottom: 40px;
   }
 
   .etapa {
-    box-sizing: border-box;
-    width: calc(100vw - 48px);
+    min-width: 200px;
+    padding-right: 40px;
   }
 
   .numero {

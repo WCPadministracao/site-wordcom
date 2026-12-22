@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Política de cookies | WordCom" };
 export default function PoliticaDeCookies() {
   return <div className={styles.page}>
     <header className={styles.header}>
-      <Link href="/" aria-label="WordCom: voltar ao site"><Image src="/marca/wordcom-logo.png" alt="WordCom" width={180} height={75} /></Link>
+      <Link href="/" aria-label="WordCom: voltar ao site"><Image src="/marca/logo-polvo-wordcom.png" alt="WordCom" width={1005} height={914} sizes="76px" /></Link>
       <Link href="/"><ArrowLeft size={18} aria-hidden="true" />Voltar ao site</Link>
     </header>
     <main id="inicio" className={styles.content}>

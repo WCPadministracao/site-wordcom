@@ -9,7 +9,8 @@
   border-bottom: 1px solid #ffffff24;
 }
 
-.institutionalHeader img { width: 180px; height: auto; }
+/* Logo nova (polvo + wordcom, quase quadrada): largura menor que a da antiga, mesma altura. */
+.institutionalHeader img { width: 80px; height: auto; }
 .institutionalBack { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; }
 .institutionalMain { min-height: calc(100svh - 104px); background: #212121; }
 .institutionalTitle {
@@ -43,7 +44,7 @@
 @media (max-width: 900px) { .institutionalTitle h1 { font-size: 48px; } }
 @media (max-width: 600px) {
   .institutionalHeader { min-height: 88px; padding: 16px 22px; gap: 16px; }
-  .institutionalHeader img { width: 122px; }
+  .institutionalHeader img { width: 60px; }
   .institutionalBack { gap: 6px; font-size: 12px; }
   .institutionalBack svg { flex: none; }
   .institutionalMain { min-height: calc(100svh - 88px); }
