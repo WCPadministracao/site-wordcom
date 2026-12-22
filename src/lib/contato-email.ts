@@ -84,7 +84,7 @@ export function montarEmailContato(contato: Contato, recebidoEm = new Date()) {
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:640px;table-layout:fixed;margin:0 auto;border-collapse:collapse;background-color:#ffffff;">
           <tr><td bgcolor="#15101c" style="padding:32px 24px;background-color:#15101c;border-top:4px solid #ff7d00;">
             <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td align="center">
-              <img src="cid:${LOGO_CONTATO_CID}" alt="WordCom Publicidade" width="180" height="75" style="display:block;width:180px;max-width:100%;height:auto;margin:0 auto;border:0;color:#ffffff;font-size:18px;">
+              <img src="cid:${LOGO_CONTATO_CID}" alt="WordCom Publicidade" width="96" height="87" style="display:block;width:96px;max-width:100%;height:auto;margin:0 auto;border:0;color:#ffffff;font-size:18px;">
             </td></tr></table>
             <h1 style="margin:28px 0 10px;color:#ffffff;font-size:26px;line-height:1.3;font-weight:700;">Novo contato pelo site</h1>
             <p style="margin:0;color:#d8d2df;font-size:15px;line-height:1.6;">Uma nova solicitação para a equipe comercial da WordCom</p>

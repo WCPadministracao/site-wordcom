@@ -96,14 +96,14 @@ export async function POST(req: Request) {
     disableFileAccess: true, disableUrlAccess: true, logger: false, debug: false,
   });
   try {
-    const logo = await readFile(path.join(process.cwd(), "public", "marca", "wordcom-logo.png"));
+    const logo = await readFile(path.join(process.cwd(), "public", "marca", "logo-polvo-wordcom.png"));
     const envio = await transporte.sendMail({
       from: { name: "WordCom | Contato do site", address: user },
       to: DESTINATARIO_CONTATO,
       replyTo: { name: contato.nome, address: contato.email },
       ...montarEmailContato(contato),
       attachments: [{
-        filename: "wordcom-logo.png", content: logo, contentType: "image/png",
+        filename: "logo-polvo-wordcom.png", content: logo, contentType: "image/png",
         cid: LOGO_CONTATO_CID, contentDisposition: "inline",
       }],
     });
