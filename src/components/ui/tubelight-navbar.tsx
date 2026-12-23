@@ -48,7 +48,9 @@ import estilos from "./tubelight-navbar.module.css";
 export interface NavItem {
   name: string;
   /** âncora da home, sempre com "#". O componente resolve o prefixo por rota. */
-  hash: string;
+  hash?: string;
+  /** rota própria (ex.: "/blog"); ativo em qualquer página que comece por ela */
+  href?: string;
   icon: LucideIcon;
   imageSrc?: string;
 }
@@ -71,7 +73,8 @@ export function NavBar({ items }: { items: NavItem[] }) {
     if (!naHome) return undefined;
 
     const alvos = items
-      .map((item) => document.querySelector(item.hash))
+      .filter((item) => item.hash)
+      .map((item) => document.querySelector(item.hash!))
       .filter((el): el is Element => el !== null);
     if (!alvos.length) return undefined;
 
@@ -83,7 +86,7 @@ export function NavBar({ items }: { items: NavItem[] }) {
           .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if (!visivel) return;
-        const achado = items.find((i) => visivel.target.matches(i.hash));
+        const achado = items.find((i) => i.hash && visivel.target.matches(i.hash));
         if (achado) setAtivo(achado.name);
       },
       { rootMargin: "-45% 0px -45% 0px", threshold: 0 },
@@ -98,9 +101,11 @@ export function NavBar({ items }: { items: NavItem[] }) {
       <ul className={estilos.pilula}>
         {items.map((item) => {
           const Icone = item.icon;
-          const estaAtivo = ativoVisivel === item.name;
+          const estaAtivo = item.href
+            ? rota === item.href || rota.startsWith(`${item.href}/`)
+            : ativoVisivel === item.name;
           /* fora da home a âncora precisa do prefixo, senão não sai do lugar */
-          const destino = naHome ? item.hash : `/${item.hash}`;
+          const destino = item.href ?? (naHome ? item.hash! : `/${item.hash}`);
 
           return (
             <li key={item.name} className={estilos.item}>

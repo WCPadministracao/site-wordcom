@@ -334,7 +334,7 @@ export type PushpinTearFooterProps = {
   nome?: React.ReactNode;
   /** A marca grande impressa no papel. */
   marca: React.ReactNode;
-  /** Dois itens dos lados da marca, no papel. */
+  /** Dois itens dos lados da marca, no papel. `null` deixa o lado vazio. */
   laterais?: [React.ReactNode, React.ReactNode];
   /** A linha de baixo, no papel. */
   rodape?: React.ReactNode;
@@ -717,7 +717,7 @@ export function PushpinTearFooter({
         </div>
       </div>
 
-      {laterais?.map((item, i) => (
+      {laterais?.map((item, i) => item != null && (
         <div
           key={i}
           className={`${s.z} ${s.side} ${s.ink} ${s.p}`}

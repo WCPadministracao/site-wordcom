@@ -1,0 +1,545 @@
+/* Plush Desk FAQ — estilos do original (classes pdf-*) traduzidos um a um,
+   com a paleta do site: pelúcia preta, painel branco, destaque laranja.
+
+   Contraste sobre o branco do painel: texto #000 21:1 · resposta
+   rgb(0 0 0/.68) ≈ #525252 7,8:1 · pergunta aberta e foco #b83f00 5,2:1 ·
+   título em destaque #ff5f01 3:1, só porque é texto grande (≥ 28px).
+
+   Diferença de estrutura: no original a raiz tem altura fixa (100svh) e o
+   painel é posicionado por cima; aqui a raiz tem altura MÍNIMA de uma tela e
+   o painel fica no fluxo, para uma lista longa de perguntas crescer a seção
+   em vez de ser cortada. As consultas de altura viraram @media de altura. */
+
+.raiz {
+  --laranja: #ff5f01;
+  --laranja-texto: #b83f00;
+  --tinta: #000;
+  --tinta-2: rgb(0 0 0 / 0.68);
+  --fio: #e8e8e8;
+
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  width: 100%;
+  min-height: 100svh;
+  padding: 0 clamp(20px, 6.25cqw, 110px);
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+  container-name: faq;
+  background: #000;
+  color: var(--tinta);
+  font-family: var(--font-wordcom), Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-align: left;
+}
+
+.raiz *,
+.raiz *::before,
+.raiz *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- fundo: pele de polvo preta (trocou a pelúcia, pedido do dono) ---------- */
+
+.pelucia {
+  position: absolute;
+  inset: -32px;
+  z-index: -3;
+  background: url("/midia/faq/pele-polvo.webp") center / 560px 560px repeat;
+  transform: translate3d(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -10px), 0);
+}
+
+.brilho {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: calc(var(--so, 0) * 0.55);
+  background: radial-gradient(520px circle at var(--lx, 70%) var(--ly, 30%), rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 62%);
+}
+
+.sombra {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 50%, rgb(0 0 0 / 0) 55%, rgb(0 0 0 / 0.5) 100%);
+}
+
+/* ---------- painel ---------- */
+
+.painel {
+  position: relative;
+  align-self: center;
+  justify-self: center;
+  width: min(1050px, 100%);
+  margin-block: 120px 64px;
+  display: grid;
+  grid-template-columns: minmax(0, 419fr) minmax(0, 467fr);
+  padding: clamp(28px, 7svh, 66px) clamp(28px, 5.2cqw, 73px) clamp(28px, 7svh, 66px) clamp(28px, 6.5cqw, 91px);
+  background: #fff;
+  color: var(--tinta);
+  /* cantos arredondados (pedido do dono); acompanham os 12px das perguntas */
+  border-radius: clamp(20px, 2.4cqw, 32px);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.12), 0 28px 60px -28px rgb(0 0 0 / 0.85), 0 10px 22px -14px rgb(0 0 0 / 0.6);
+  opacity: 0;
+  translate: 0 22px;
+  transition: opacity 0.45s ease, translate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dentro .painel {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* desktop: o JS mede onde o painel começa para a maior resposta caber
+   abaixo sem empurrar nada (no original: top = --pt) */
+@container faq (min-width: 760px) {
+  .painel {
+    align-self: start;
+    margin-top: max(96px, var(--pt, 120px));
+    /* os mesmos 12px de folga que a conta do topo reserva embaixo */
+    margin-bottom: 12px;
+  }
+}
+
+.esquerda {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-self: start;
+  min-width: 0;
+  padding-right: clamp(16px, 3cqw, 48px);
+}
+
+.titulo {
+  margin: 0;
+  padding-top: 0.18em;
+  font-family: var(--font-titulo), var(--font-wordcom), Arial, sans-serif;
+  font-weight: 700;
+  font-size: clamp(28px, 3.3cqw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--tinta);
+}
+
+.linha {
+  display: block;
+  overflow: hidden;
+  padding: 0.14em 0 0.12em;
+  margin: -0.14em 0 -0.12em;
+}
+
+.linha > span {
+  display: block;
+  translate: 0 125%;
+  transition: translate 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s);
+}
+
+.destaque {
+  color: var(--laranja);
+}
+
+.dentro .linha > span {
+  translate: 0 0;
+}
+
+/* ---------- mascote ---------- */
+
+.mascote {
+  position: relative;
+  width: min(100%, clamp(196px, 19cqw, 240px), var(--mw, 9999px));
+  aspect-ratio: 1 / 1;
+  margin-top: 24px;
+  flex: none;
+  opacity: 0;
+  translate: 0 18px;
+  transition: opacity 0.8s ease 0.7s, translate 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.7s;
+}
+
+.dentro .mascote {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.boing {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+}
+
+.boing[data-b="a"] {
+  animation: boingA 0.46s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+.boing[data-b="b"] {
+  animation: boingB 0.46s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+@keyframes boingA {
+  0% { transform: scale(1, 1); }
+  35% { transform: scale(1.012, 0.982); }
+  70% { transform: scale(0.996, 1.006); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes boingB {
+  0% { transform: scale(1, 1); }
+  35% { transform: scale(1.012, 0.982); }
+  70% { transform: scale(0.996, 1.006); }
+  100% { transform: scale(1, 1); }
+}
+
+.img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* uma camada por humor: 0 normal, 1 olhando, 2 acenando */
+.img[data-camada="1"],
+.img[data-camada="2"] {
+  visibility: hidden;
+}
+
+.raiz[data-humor="1"] .img[data-camada="1"],
+.raiz[data-humor="2"] .img[data-camada="2"] {
+  visibility: visible;
+}
+
+/* ---------- perguntas ---------- */
+
+.lista {
+  --rowh: clamp(46px, 6.6svh, 56px);
+  --qs: 16.5px;
+  --as: 16px;
+
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1.1svh, 10px);
+  min-width: 0;
+  height: var(--lh, auto);
+}
+
+.item {
+  border: 1px solid var(--fio);
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+  opacity: 0;
+  translate: 18px 0;
+  transition:
+    opacity 0.6s ease var(--d, 0s),
+    translate 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s),
+    border-color 0.35s ease,
+    background-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.dentro .item {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.item.aberta {
+  border-color: rgb(255 95 1 / 0.4);
+  background: #fff7f2;
+  box-shadow: 0 8px 22px -16px rgb(184 63 0 / 0.55);
+}
+
+.perguntaH {
+  margin: 0;
+  font: inherit;
+}
+
+.pergunta {
+  all: unset;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: start;
+  column-gap: 14px;
+  width: 100%;
+  padding: 0 18px 0 16px;
+  cursor: pointer;
+  font: 500 var(--qs) / 1.3 var(--font-wordcom), Arial, sans-serif;
+  color: var(--tinta);
+  letter-spacing: 0;
+}
+
+.pergunta:focus-visible {
+  outline: 2px solid var(--laranja-texto);
+  outline-offset: -3px;
+  border-radius: 12px;
+}
+
+.textoPergunta {
+  display: block;
+  padding: calc((var(--rowh, 50px) - 1.3em) / 2 - 1px) 0;
+  transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+}
+
+.aberta .textoPergunta {
+  color: var(--laranja-texto);
+}
+
+.mais {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  justify-self: center;
+  margin-top: calc((var(--rowh, 50px) - 1.3em) / 2 - 1px + 0.65em - 7px);
+  transition: rotate 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mais::before,
+.mais::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6.25px;
+  width: 14px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: var(--tinta);
+  transition: rotate 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
+}
+
+.mais::after {
+  rotate: 90deg;
+}
+
+.aberta .mais {
+  rotate: 180deg;
+}
+
+.aberta .mais::after {
+  rotate: 0deg;
+}
+
+.aberta .mais::before,
+.aberta .mais::after {
+  background: var(--laranja-texto);
+}
+
+.resposta {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.72s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.aberta .resposta {
+  grid-template-rows: 1fr;
+}
+
+.respostaDentro {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.textoResposta {
+  margin: 0;
+  padding: 0 22px 16px 50px;
+  font-size: var(--as);
+  line-height: 1.6;
+  color: var(--tinta-2);
+  opacity: 0;
+  translate: 0 -6px;
+  transition: opacity 0.3s ease, translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.textoResposta p {
+  margin: 0 0 0.6em;
+}
+
+.textoResposta p:last-child {
+  margin-bottom: 0;
+}
+
+.aberta .textoResposta {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity 0.5s ease 0.26s, translate 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.26s;
+}
+
+.textoResposta a {
+  color: var(--laranja-texto);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.textoResposta a:focus-visible {
+  outline: 2px solid var(--laranja-texto);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* hover só com ponteiro fino (no toque o hover "gruda") */
+@media (hover: hover) and (pointer: fine) {
+  .item:hover {
+    border-color: rgb(255 95 1 / 0.28);
+    background: #fffaf7;
+  }
+
+  .item:hover .textoPergunta {
+    translate: 3px 0;
+  }
+
+  .item:hover .mais {
+    rotate: 90deg;
+  }
+
+  .item.aberta:hover .mais {
+    rotate: 180deg;
+  }
+}
+
+/* ---------- celular: título em cima; polvo à esquerda, perguntas à direita ----------
+   Pedido do dono: com o polvo AO LADO da lista, a expressão "olhando para o
+   lado" aponta para as perguntas, como no desktop. A coluna da esquerda
+   some do layout (display: contents) para título e polvo virarem áreas do
+   grid do painel; o polvo fica no meio da altura da lista. */
+
+@container faq (max-width: 759px) {
+  .painel {
+    width: 100%;
+    grid-template-columns: clamp(84px, 27cqw, 120px) minmax(0, 1fr);
+    grid-template-areas:
+      "titulo titulo"
+      "mascote lista";
+    column-gap: 8px;
+    padding: 22px 12px 18px 8px;
+  }
+
+  .esquerda {
+    display: contents;
+  }
+
+  .titulo {
+    grid-area: titulo;
+    padding: 0 0 18px 8px;
+    font-size: clamp(24px, 7cqw, 32px);
+  }
+
+  /* no meio da altura das perguntas fechadas (pedido do dono); o JS mede
+     e passa o deslocamento em --meio */
+  .mascote {
+    grid-area: mascote;
+    align-self: start;
+    width: 100%;
+    margin-top: var(--meio, 0px);
+  }
+
+  .lista {
+    grid-area: lista;
+    --qs: 15.5px;
+    --as: 15px;
+  }
+
+  .pergunta {
+    grid-template-columns: 12px minmax(0, 1fr);
+    padding: 0 12px 0 10px;
+    column-gap: 9px;
+  }
+
+  .mais {
+    width: 12px;
+    height: 12px;
+    margin-top: calc((var(--rowh, 50px) - 1.3em) / 2 - 1px + 0.65em - 6px);
+  }
+
+  .mais::before,
+  .mais::after {
+    top: 5.25px;
+    width: 12px;
+  }
+
+  .textoResposta {
+    padding: 0 12px 14px 31px;
+  }
+}
+
+@media (max-width: 767px) {
+  /* altura pelo conteúdo: sem 100svh nem espaço reservado para resposta */
+  .raiz {
+    min-height: 0;
+    padding: 0 12px;
+  }
+
+  .painel {
+    margin-block: 96px 40px;
+  }
+}
+
+/* ---------- telas baixas (notebook pequeno, celular deitado) ---------- */
+
+@media (max-height: 520px) and (min-width: 560px) {
+  .painel {
+    margin-block: 88px 24px;
+    grid-template-columns: clamp(170px, 26cqw, 300px) minmax(0, 1fr);
+    padding: 14px 18px 14px 20px;
+  }
+
+  .esquerda {
+    justify-content: flex-start;
+    gap: 12px;
+    padding-right: 20px;
+  }
+
+  .mascote {
+    order: -1;
+    width: min(100%, clamp(120px, 20cqw, 170px));
+    margin-top: 0;
+  }
+
+  .titulo {
+    font-size: clamp(20px, 2.7cqw, 28px);
+  }
+
+  .lista {
+    --rowh: 36px;
+    gap: 4px;
+    --qs: 14px;
+    --as: 14px;
+  }
+
+  .pergunta {
+    padding: 0 12px;
+    column-gap: 10px;
+  }
+
+  .textoResposta {
+    padding: 0 14px 8px 42px;
+    line-height: 1.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .raiz *,
+  .raiz *::before,
+  .raiz *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .pelucia {
+    transform: none;
+  }
+
+  .brilho {
+    display: none;
+  }
+}

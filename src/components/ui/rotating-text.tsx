@@ -17,7 +17,7 @@ const serverSnapshot = () => false;
 const strategyWords = ["conectar", "comunicar", "transformar"];
 
 // React Bits' flip preset, with last-letter-first stagger and the supplied timing.
-export default function RotatingText({ texts, rotationInterval = 4100, staggerDuration = 0.1, highlightColor = "#790870" }: RotatingTextProps) {
+export default function RotatingText({ texts, rotationInterval = 4100, staggerDuration = 0.1, highlightColor = "#8f26c1" }: RotatingTextProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { amount: 0.2 });
   const reduced = useReducedMotion();

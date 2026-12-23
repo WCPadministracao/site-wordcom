@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
+import { listarArtigos } from "@/lib/blog";
 import { generateStaticParams as paramsCases } from "./cases/[slug]/page";
 import { generateStaticParams as paramsProjetos } from "./projetos/[slug]/page";
 
@@ -19,7 +20,7 @@ import { generateStaticParams as paramsProjetos } from "./projetos/[slug]/page";
 const PRIORIDADE: Record<string, number> = {
   "": 1,
   "documentos-institucionais": 0.5,
-  "politica-de-cookies": 0.3,
+  blog: 0.8,
   codigodeetica: 0.3,
   procedimentosdecompliance: 0.3,
 };
@@ -44,5 +45,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...estaticas, ...dinamicas];
+  // Artigos do blog: a data do próprio artigo é a última modificação.
+  // Rascunhos não entram (listarArtigos já os tira em produção; em dev
+  // também ficam de fora daqui).
+  const artigos = listarArtigos()
+    .filter((a) => !a.rascunho)
+    .map((a) => ({
+      url: `${SITE}/blog/${a.slug}`,
+      lastModified: new Date(`${a.data}T12:00:00Z`),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    }));
+
+  return [...estaticas, ...dinamicas, ...artigos];
 }

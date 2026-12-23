@@ -1,0 +1,68 @@
+/* Quem somos (teste com o Option Wheel), presa na tela.
+
+   A trilha é a altura que a rolagem percorre: uma tela + o percurso da roda
+   (medido no JS). Classe dobrada para vencer
+   `main > section:not(.numbers)` (secoes.css, 0,1,2). Sem overflow: hidden
+   na trilha, que desligaria o sticky. O fundo branco vem de blocos.css. */
+.trilha.trilha {
+  position: relative;
+  height: calc(100svh + var(--percurso, 0px));
+  min-height: 0;
+  align-content: normal;
+  scroll-margin-top: 0;
+  padding: 0;
+  overflow: visible;
+  color: #000;
+  font-family: var(--font-wordcom), Arial, sans-serif;
+}
+
+.palco {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100svh;
+  padding: 120px 40px 40px;
+  overflow: hidden;
+}
+
+/* o título continua o da versão anterior; só o espaço até a roda muda */
+.titulo.titulo {
+  margin-bottom: 24px;
+}
+
+/* a roda vai de borda a borda: os itens se curvam para a esquerda e
+   precisam do respiro até a borda */
+.roda {
+  position: relative;
+  min-height: 0;
+  margin-inline: -40px;
+}
+
+/* No celular: menos sobra em volta (a navbar acaba em 74px) e a roda com
+   o resto da tela. */
+@media (max-width: 768px) {
+  .palco {
+    padding: 92px 16px 12px;
+  }
+
+  .titulo.titulo {
+    margin-bottom: 8px;
+  }
+
+  .roda {
+    margin-inline: -16px;
+  }
+}
+
+/* Nada prende: a seção vira uma tela comum e a roda fica solta. */
+@media (prefers-reduced-motion: reduce) {
+  .trilha.trilha {
+    height: auto;
+  }
+
+  .palco {
+    position: static;
+    height: 100svh;
+  }
+}

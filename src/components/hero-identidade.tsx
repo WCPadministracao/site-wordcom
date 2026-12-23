@@ -34,7 +34,7 @@ export function HeroIdentidade() {
         id="inicio"
         className={s.fonte}
         heading
-        text="Viva a experiência de ser Wordcom"
+        text="A última palavra em comunicação!"
         ground="#000000"
         ink="#eeeeee"
         inside="#000000"

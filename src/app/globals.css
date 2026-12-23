@@ -40,6 +40,9 @@
    origem as 15 folhas que pintam fundo de secao. */
 @import "./fundo-site.css";
 @import "./titulos-secoes.css";
+/* Blocos alternados preto e branco de tela cheia na home. Por último:
+   pinta o fundo que o fundo-site.css deixou transparente. */
+@import "./blocos.css";
 
 /* Padrao compartilhado dos destaques nos titulos da pagina inicial.
    Identidade nova: laranja chapado #ff5f01 no lugar do gradiente roxo-rosa-

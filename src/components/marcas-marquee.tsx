@@ -1,53 +1,117 @@
 "use client";
 
-import Image from "next/image";
-import type { CSSProperties } from "react";
-import { Marquee } from "@/components/ui/marquee";
-import { marcasEnquadramento } from "@/lib/marcas-enquadramento";
+import { useId, useLayoutEffect, useRef, useState } from "react";
+import { MARCAS } from "@/lib/marcas-clientes";
+import s from "./marcas-marquee.module.css";
 
-export type MarcaCliente = {
-  nome: string;
-  imagem: string;
-  largura: number;
-  altura: number;
-};
+/* Marcas que já escolheram a WordCom.
 
-export function MarcasMarquee({ marcas }: { marcas: MarcaCliente[] }) {
+   Faixa no desenho do Marquee (@algorizetech, 21st.dev, "avara-marquee",
+   exemplo de logos), lida do código publicado da demo: logos em silhueta
+   escura a 50% (brightness(0) + opacity .5) que voltam à cor oficial no
+   hover, 500ms em cubic-bezier(0.22,1,0.36,1); rolagem lenta e contínua;
+   borda que some em degradê suave; pausa no hover; entrada com desfoque.
+
+   Pedidos do dono por cima do componente:
+   - o botão "Ver todas" abre logo abaixo um painel com TODAS as marcas,
+     também escuras e com a cor oficial no hover (só pelo clique: a primeira
+     versão abria também ao passar o mouse na faixa, e o dono preferiu só o
+     clique);
+   - no celular não há a cor no hover (não existe hover de verdade no toque);
+   - no celular as logos são menores, para várias aparecerem ao mesmo tempo.
+
+   A abertura mede a altura real do painel em JS e anima até ela (receita de
+   accordion: curta, ease-out). */
+
+export function MarcasMarquee() {
+  const [aberto, setAberto] = useState(false);
+  const [altura, setAltura] = useState(0);
+  const painelId = useId();
+  const conteudo = useRef<HTMLDivElement>(null);
+
+  // mede a altura do conteúdo do painel (muda com a largura da tela)
+  useLayoutEffect(() => {
+    const el = conteudo.current;
+    if (!el) return;
+    const medir = () => setAltura(el.scrollHeight);
+    medir();
+    const ro = new ResizeObserver(medir);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   return (
-    <div className="clientsMarquee">
+    <div
+      className={s.vitrine}
+      data-aberto={aberto ? "true" : "false"}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && aberto) setAberto(false);
+      }}
+    >
       <ul className="soLeitor" aria-label="Marcas que escolheram a WordCom">
-        {marcas.map((marca) => <li key={marca.nome}>{marca.nome}</li>)}
+        {MARCAS.map((m) => <li key={m.nome}>{m.nome}</li>)}
       </ul>
-      <Marquee aria-hidden="true" speed={180} pauseOnHover={false}>
-          {marcas.map((marca) => {
-            const nomeArquivo = marca.imagem.split("/").at(-1) ?? "";
-            const arquivo = nomeArquivo.match(/(\d{2}_\d{2}_\d{2})\.png$/)?.[1] ?? nomeArquivo;
-            const [x, y, largura, altura] = marcasEnquadramento[arquivo] ?? [0, 0, marca.largura, marca.altura];
-            const proporcao = largura / altura;
-            // Match visual area rather than shrinking every tall logo to a short strip.
-            const enquadramento = {
-              "--logo-width-desktop": `${Math.min(240, 144 * proporcao, Math.sqrt(16000 * proporcao))}px`,
-              "--logo-width-mobile": `${Math.min(180, 112 * proporcao, Math.sqrt(10000 * proporcao))}px`,
-              aspectRatio: `${largura} / ${altura}`,
-            } as CSSProperties;
-            return (
-            <div key={marca.nome} className="clientBrand">
-              <div className="clientBrandCrop" style={enquadramento}>
-              <Image
-                src={marca.imagem}
-                alt={marca.nome}
-                width={marca.largura}
-                height={marca.altura}
-                sizes="(max-width: 600px) 240px, 320px"
-                loading="eager"
-                style={{ width: `${marca.largura / largura * 100}%`, height: `${marca.altura / altura * 100}%`, left: `${-x / largura * 100}%`, top: `${-y /altura * 100}%` }}
-              />
-              </div>
+
+      {/* faixa: duas cópias iguais; a trilha anda -50% e emenda sem salto */}
+      <div className={s.faixa} aria-hidden="true">
+        <div className={s.trilha}>
+          {[0, 1].map((copia) => (
+            <div className={s.grupo} key={copia}>
+              {MARCAS.map((m) => (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  key={m.nome}
+                  className={s.logo}
+                  src={m.imagem}
+                  alt=""
+                  width={m.largura}
+                  height={m.altura}
+                  draggable={false}
+                />
+              ))}
             </div>
-            );
-          })}
-      </Marquee>
+          ))}
+        </div>
+      </div>
+
+      <div className={s.acao}>
+        <button
+          type="button"
+          className={s.botao}
+          aria-expanded={aberto}
+          aria-controls={painelId}
+          onClick={() => setAberto((v) => !v)}
+        >
+          {aberto ? "Ver menos" : "Ver todas"}
+        </button>
+      </div>
+
+      <div
+        id={painelId}
+        className={s.painel}
+        style={{ height: aberto ? altura : 0 }}
+        inert={!aberto}
+      >
+        <div ref={conteudo} className={s.painelConteudo}>
+          <ul className={s.grade}>
+            {MARCAS.map((m) => (
+              <li key={m.nome} className={s.celula}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  className={s.logo}
+                  src={m.imagem}
+                  alt={m.nome}
+                  width={m.largura}
+                  height={m.altura}
+                  loading="lazy"
+                  decoding="async"
+                  draggable={false}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </div>
   );
 }

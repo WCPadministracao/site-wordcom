@@ -1,60 +1,8 @@
-/* Fundo único e contínuo do site inteiro.
-
-   O PROBLEMA QUE RESOLVE
-
-   O site parecia montado em blocos porque era: só a home empilhava 11 seções
-   opacas, cada uma pintando um quase-preto ligeiramente diferente —
-   rgb(13,5,15), rgb(23,23,25), rgb(7,3,15), rgb(21,16,28), rgb(18,13,26),
-   rgb(28,28,31). Seis tons de preto em sequência leem como faixas.
-
-   Aqui as seções deixam de pintar fundo e passam a deixar ver uma camada
-   única, declarada uma vez só no layout.
-
-   POR QUE UMA CAMADA FIXA, E NÃO background-repeat
-
-   A imagem foi medida: 1448x1086, e a diferença entre a borda de cima e a de
-   baixo (0,0298) é metade da variação interna dela (0,0569). Repetir criaria
-   costura visível a cada 1086px. Uma camada fixa cobrindo a viewport não
-   repete, não emenda, e é literalmente a mesma em todas as páginas.
-
-   E não `background-attachment: fixed`, que o Safari do iOS trata mal e faz a
-   rolagem travar. Elemento próprio resolve sem esse custo.
-
-   POR QUE 15% DE OPACIDADE
-
-   Medido sobre a imagem real. Ela é quase preta na mediana (luminância
-   0,0045) mas tem traços neon que chegam a 0,90 — quase branco, em 0,38% dos
-   pixels. Texto #f9f9f9 direto sobre ela dá 18:1 no escuro e 1,05:1 em cima do
-   neon: ilegível exatamente onde cair sobre um traço claro.
-
-   A 15% sobre o corpo rgb(12,12,13), o PIOR pixel da imagem ainda mantém o
-   texto em 5,01:1. A 20% cai para 4,03 e reprova. Não é escolha de gosto: é o
-   limiar onde a superfície inteira fica segura.
-
-      opacidade | p99      | pior pixel
-         15%    | 10,25:1  | 5,01:1   <- seguro em toda a superfície
-         20%    |  8,92:1  | 4,03:1
-         30%    |  7,08:1  | 2,90:1
-         50%    |  5,01:1  | 1,85:1
-
-   PESO
-
-   O PNG original tinha 1,53 MB. Em WebP q75 ficou em 33 KB — 98% menor. Num
-   fundo a 15% a perda é imperceptível. */
-
-.fundoSite {
-  position: fixed;
-  inset: 0;
-  /* atrás do conteúdo, à frente da cor de fundo do body */
-  z-index: -1;
-  pointer-events: none;
-
-  background-image: url("/midia/fundo-site.webp");
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  opacity: 0.15;
-}
+/* As seções da home não pintam fundo próprio: quem pinta agora é o
+   blocos.css (preto e branco alternados). A camada fixa com a imagem
+   fundo-site.webp a 15% saiu por decisão do dono; o arquivo da imagem segue
+   em public/midia/ caso volte. As regras abaixo seguem valendo: zeram os seis
+   quase-pretos diferentes que as folhas antigas pintavam por seção. */
 
 /* ---------- as superfícies param de pintar ---------- */
 

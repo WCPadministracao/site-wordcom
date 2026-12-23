@@ -14,7 +14,7 @@ import s from "./rodape-rasgado.module.css";
    O conteúdo é o mesmo do footer de antes, sem tirar nada: logo, assinatura,
    descrição, selos D-U-N-S e mLabs, Explore, Soluções, contato (WhatsApp,
    telefone, briefing), os cinco documentos de ética e compliance, onde
-   estamos, copyright, política e preferências de cookies e voltar ao topo.
+   estamos, copyright, preferências de cookies e voltar ao topo.
 
    Cores (paleta do dono, com o preto do site como chão):
    - folha preta, texto #eeeeee, títulos #ffffff, destaques #ff5f01 (6,9:1)
@@ -37,21 +37,19 @@ export function RodapeRasgado({ whatsapp, solucoes, homeHref = "", navegacao, do
     <PushpinTearFooter
       className={s.rodape}
       aria-label="Rodapé"
-      nome="WordCom Publicidade"
       marca={
         <a className={s.marca} href={`${homeHref}#inicio`} aria-label="WordCom: voltar ao início">
-          wordcom.
+          wordcom
         </a>
       }
       laterais={[
-        <Link key="politica" className={s.lateral} href="/politica-de-cookies">
-          <span>Política de cookies</span>
-          <ShieldCheck size={20} aria-hidden="true" />
-        </Link>,
+        // a "Política de cookies" saiu do site; as preferências ficam no lado
+        // esquerdo e o direito fica vazio (decisão do dono)
         <button key="preferencias" type="button" className={s.lateral} onClick={abrirPreferenciasCookies}>
           <span>Preferências de cookies</span>
           <Settings2 size={20} aria-hidden="true" />
         </button>,
+        null,
       ]}
       rodape={
         <>
@@ -110,7 +108,8 @@ export function RodapeRasgado({ whatsapp, solucoes, homeHref = "", navegacao, do
           <ul>
             {navegacao.map((item) => (
               <li key={item.href}>
-                <a href={`${homeHref}${item.href}`}>{item.nome}</a>
+                {/* âncora da home ganha o prefixo; rota própria (/blog) não */}
+                <a href={item.href.startsWith("/") ? item.href : `${homeHref}${item.href}`}>{item.nome}</a>
               </li>
             ))}
           </ul>

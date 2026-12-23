@@ -5,17 +5,17 @@
   gap: 24px;
   min-height: 104px;
   padding: 20px 8vw;
-  background: #171717;
+  background: #000;
   border-bottom: 1px solid #ffffff24;
 }
 
 /* Logo nova (polvo + wordcom, quase quadrada): largura menor que a da antiga, mesma altura. */
 .institutionalHeader img { width: 80px; height: auto; }
 .institutionalBack { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; }
-.institutionalMain { min-height: calc(100svh - 104px); background: #212121; }
+.institutionalMain { min-height: calc(100svh - 104px); background: #000; }
 .institutionalTitle {
   padding: 64px 8vw;
-  background: linear-gradient(#171717b3, #171717b3), url("/midia/fundo-institucional.png") center / cover;
+  background: #000;
 }
 .institutionalTitle h1 {
   max-width: 1100px;
@@ -53,4 +53,11 @@
   .institutionalContent { padding: 40px 22px 56px; }
   .institutionalDocumentBar { align-items: flex-start; flex-direction: column; gap: 16px; margin-bottom: 0; }
   .institutionalPdf { display: none; }
+}
+
+/* Navbar escondida no celular nas páginas de Ética e compliance: ali ela
+   pousava em cima do "Voltar ao site". No desktop continua visível (pedido do
+   dono). 760px é o mesmo corte em que a barra vira a versão de celular. */
+@media (max-width: 760px) {
+  .navbarSoDesktop { display: none; }
 }

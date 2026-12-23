@@ -1,0 +1,193 @@
+/* Medidas do Arrow Fill Button original (em vw, com os mesmos dois degraus:
+   até 1025px e até 767px). Pisos com max() só onde o vw caía abaixo do
+   piso do projeto: rótulo 16px e alvo de toque.
+
+   Cores: roxo #8f26c1 no lugar do laranja do original. Branco sobre roxo e
+   roxo sobre branco medem 6,53:1 — passam como texto normal nos dois estados.
+
+   Curva e duração são as do original (450ms, in-out circular), não as de UI
+   funcional do projeto (<300ms, ease-out): o dono pediu o comportamento
+   igual ao do componente. Registrado aqui para não ser "corrigido" depois.
+
+   O original anima `inset` do círculo (propriedade de layout). Aqui o mesmo
+   desenho sai de um clip-path com cantos redondos numa camada do tamanho da
+   pílula: círculo em repouso, pílula no hover. Visualmente idêntico, sem
+   recalcular layout a cada quadro. */
+
+.botao {
+  --roxo: #8f26c1;
+  --branco: #ffffff;
+  --curva: cubic-bezier(0.785, 0.135, 0.15, 0.86);
+  --duracao: 450ms;
+
+  --altura: max(48px, 4.2vw);
+  --icone: max(36px, 3.1vw);
+  --icone-direita: max(6px, 0.55vw);
+  --pad-x: 3vw;
+  --pad-seta: 2vw;
+  --seta: max(16px, 1.5vw);
+  /* recorte do círculo dentro da pílula */
+  --circulo-y: calc((var(--altura) - var(--icone)) / 2);
+  --recorte-circulo: inset(var(--circulo-y) var(--icone-direita) var(--circulo-y)
+      calc(100% - var(--icone-direita) - var(--icone)) round 999px);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  height: var(--altura);
+  padding: 0 calc(var(--icone) + var(--icone-direita) + var(--pad-seta)) 0 var(--pad-x);
+  border: 1px solid var(--roxo);
+  border-radius: 999px;
+  background: var(--roxo);
+  color: var(--branco);
+  font: 500 max(16px, 1.155vw)/1 var(--font-wordcom), Arial, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  text-rendering: geometricPrecision;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 1025px) {
+  .botao {
+    --altura: 11vw;
+    --icone: 8vw;
+    --icone-direita: 1.5vw;
+    --pad-x: 5vw;
+    --pad-seta: 4vw;
+    --seta: 4vw;
+    font-size: max(16px, 3.15vw);
+  }
+}
+
+@media (max-width: 767px) {
+  .botao {
+    --altura: max(48px, 15vw);
+    --icone: max(36px, 11vw);
+    --icone-direita: 2vw;
+    --pad-x: 7vw;
+    --pad-seta: 5vw;
+    --seta: max(16px, 5vw);
+    font-size: max(16px, 4.41vw);
+  }
+}
+
+.botao:focus-visible {
+  outline: 2px solid var(--roxo);
+  outline-offset: 3px;
+}
+
+.rotulo {
+  position: relative;
+  padding-bottom: 1px;
+}
+
+/* ---------- camada branca (círculo que vira pílula) ---------- */
+
+.preenchimento {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: inherit;
+  background: var(--branco);
+  color: var(--roxo);
+  clip-path: var(--recorte-circulo);
+  pointer-events: none;
+  transition: clip-path var(--duracao) var(--curva);
+}
+
+/* ---------- círculo da seta ---------- */
+
+.circulo {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  right: var(--icone-direita);
+  width: var(--icone);
+  height: var(--icone);
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--branco);
+  color: var(--roxo);
+  transform: translateY(-50%);
+  pointer-events: none;
+  /* o Safari não recorta filho transformado por border-radius sem isso */
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  mask-image: radial-gradient(white, black);
+}
+
+.seta {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--seta);
+  height: var(--seta);
+  transform-origin: center;
+  transition: transform var(--duracao) var(--curva);
+}
+
+/* espera à esquerda, encolhida */
+.setaEntra {
+  transform: translate(-170%, -50%) scale(0);
+}
+
+/* a que aparece em repouso, no centro */
+.setaSai {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* ---------- estado ativo: hover (ponteiro fino), toque e foco ---------- */
+
+@media (hover: hover) {
+  .botao:hover:not(:disabled) .preenchimento {
+    clip-path: inset(0 round 999px);
+  }
+  .botao:hover:not(:disabled) .setaEntra {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .botao:hover:not(:disabled) .setaSai {
+    transform: translate(70%, -50%) scale(0);
+  }
+}
+
+.botao[data-pressed="true"]:not(:disabled) .preenchimento,
+.botao:focus-visible .preenchimento {
+  clip-path: inset(0 round 999px);
+}
+.botao[data-pressed="true"]:not(:disabled) .setaEntra,
+.botao:focus-visible .setaEntra {
+  transform: translate(-50%, -50%) scale(1);
+}
+.botao[data-pressed="true"]:not(:disabled) .setaSai,
+.botao:focus-visible .setaSai {
+  transform: translate(70%, -50%) scale(0);
+}
+
+/* ---------- enviando ---------- */
+
+.botao:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+/* ---------- movimento reduzido ---------- */
+
+/* Como no original (motion-reduce:transition-none): o estado troca na hora,
+   sem crescer nem deslizar. */
+@media (prefers-reduced-motion: reduce) {
+  .preenchimento,
+  .seta {
+    transition: none;
+  }
+}

@@ -1,13 +1,17 @@
 import { CasesCoverflow } from "@/components/cases-coverflow";
 import { FormularioContato } from "@/components/formulario-contato";
+import { ContatoFlutuante } from "@/components/contato-flutuante";
 import { HeroIdentidade } from "@/components/hero-identidade";
 import { MarcasMarquee } from "@/components/marcas-marquee";
 import { FooterWordcom } from "@/components/footer-wordcom";
 import { EntradaScroll } from "@/components/entrada-scroll";
-import { ImagesScrollingAnimation } from "@/components/ui/images-scrolling-animation";
+import { PlataformasCarrossel } from "@/components/plataformas-carrossel";
 import FAQs from "@/components/ui/text-reveal-faqs";
 import { SolucoesAnel } from "@/components/solucoes-anel";
-import { QuemSomos } from "@/components/quem-somos";
+// TESTE: a versão anterior é QuemSomos (@/components/quem-somos); para voltar, troque aqui e abaixo.
+import { QuemSomosRoda } from "@/components/quem-somos-roda";
+import { FaqPelucia } from "@/components/faq-pelucia";
+import { PERGUNTAS_FAQ, TITULO_FAQ } from "@/lib/faq";
 import { BlurText } from "@/components/ui/blur-text";
 import { TituloSolucoes } from "@/components/ui/rotating-text";
 import { TextoEstrutura } from "@/components/texto-estrutura";
@@ -101,36 +105,6 @@ const setores = [
   },
 ];
 
-const clientes = [
-  { nome: "Piacentini do Brasil", arquivo: "12_58_21", largura: 1774, altura: 887 },
-  { nome: "Record TV Litoral e Vale", arquivo: "12_59_21", largura: 1363, altura: 1154 },
-  { nome: "T-Grão Cargo", arquivo: "12_59_31", largura: 1632, altura: 964 },
-  { nome: "Viston", arquivo: "12_59_39", largura: 1660, altura: 948 },
-  { nome: "Wordcom Brasil", arquivo: "12_59_52", largura: 1559, altura: 1009 },
-  { nome: "Politicar Podcast", arquivo: "13_00_01", largura: 1584, altura: 993 },
-  { nome: "Mattei Franco Advocacia Ambiental", arquivo: "13_00_12", largura: 1893, altura: 831 },
-  { nome: "Mitsui Chemicals", arquivo: "13_00_25", largura: 1426, altura: 1103 },
-  { nome: "Vidromar", arquivo: "13_00_35", largura: 1305, altura: 1205 },
-  { nome: "Unoeste", arquivo: "13_00_51", largura: 1782, altura: 883 },
-  { nome: "ArenaTech", arquivo: "13_01_00", largura: 1744, altura: 902 },
-  { nome: "Staging em Ação", arquivo: "13_01_29", largura: 1656, altura: 950 },
-  { nome: "Porto & Baixada", arquivo: "13_01_45", largura: 1536, altura: 1024 },
-  { nome: "JP", arquivo: "13_01_59", largura: 1587, altura: 991 },
-  { nome: "Fórum Brasileiro de Turismo Histórico-Cultural", arquivo: "13_02_10", largura: 1653, altura: 952 },
-  { nome: "Empresas & Mercado", arquivo: "13_02_24", largura: 1630, altura: 965 },
-  { nome: "Coruja Consultoria", arquivo: "13_02_32", largura: 1711, altura: 919 },
-  { nome: "Contra o Tempo", arquivo: "13_02_40", largura: 1717, altura: 916 },
-  { nome: "Complexo Empresarial Andaraguá", arquivo: "13_02_51", largura: 1443, altura: 1090 },
-  { nome: "André Ursini", arquivo: "13_03_01", largura: 1594, altura: 986 },
-  { nome: "Se7e", arquivo: "13_03_09", largura: 1820, altura: 864 },
-  { nome: "Torneio Beach Tennis Wordcom Praia Grande", arquivo: "13_03_19", largura: 1455, altura: 1081 },
-  { nome: "Donna G Beach Bar", arquivo: "13_03_28", largura: 1556, altura: 1011 },
-  { nome: "Emblema Solar de Bússola Azul e Laranja", arquivo: "Emblema Solar de Bússola Azul e Laranja.png", largura: 1254, altura: 1254 },
-  { nome: "Empreenda Sim", arquivo: "Logo Empreenda Sim.png", largura: 1803, altura: 872 },
-  { nome: "Jornal Portuário", arquivo: "jornal portuário vertical azul.png", largura: 4408, altura: 1512 },
-  { nome: "Liceu São Paulo", arquivo: "13_03_49", largura: 1254, altura: 1254 },
-  { nome: "Logline", arquivo: "13_03_58", largura: 2043, altura: 770 },
-];
 
 const projetos = [
   {
@@ -227,7 +201,7 @@ export default function Home() {
           </EntradaScroll>
         </section>
 
-        <QuemSomos />
+        <QuemSomosRoda />
 
         <section className="section light" id="solucoes">
           {/* Título sozinho: saíram o kicker, a primeira linha e o parágrafo de
@@ -289,10 +263,7 @@ export default function Home() {
             </div>
           </EntradaScroll>
           <EntradaScroll destaque className="scrollContent" delay={0.1}>
-            <MarcasMarquee marcas={clientes.map(({ arquivo, ...marca }) => ({
-              ...marca,
-              imagem: `/confiança/${arquivo.endsWith(".png") ? arquivo : `Imagem do ChatGPT 7 de out. de 2026, ${arquivo}.png`}`,
-            }))} />
+            <MarcasMarquee />
           </EntradaScroll>
         </section>
 
@@ -306,16 +277,21 @@ export default function Home() {
           <TextoEstrutura />
         </section>
 
-        <section className="section projects" id="projetos">
-          <EntradaScroll destaque className="heading headingProjetos">
+        {/* Plataformas próprias em carrossel de cards (Apple Card Carousel),
+            por decisão do dono. Sai a pilha de imagens com rolagem
+            (ImagesScrollingAnimation) e, com ela, a classe .projects, que
+            ligava o layout da pilha em projetos-linhas.css. O id fica: o
+            navbar e o rodapé apontam para #projetos. */}
+        <section className="section plataformas" id="projetos">
+          <EntradaScroll destaque className="heading">
             <div>
               <BlurText>
                 Plataformas Próprias <span className="tituloDestaque">Wordcom</span>
               </BlurText>
             </div>
           </EntradaScroll>
-          <EntradaScroll destaque className="scrollContent" delay={0.2} deslocamento={0}>
-            <ImagesScrollingAnimation />
+          <EntradaScroll destaque className="scrollContent" delay={0.1}>
+            <PlataformasCarrossel />
           </EntradaScroll>
         </section>
 
@@ -366,6 +342,12 @@ export default function Home() {
           </div>
         </section>
 
+        {/* FAQ: o mascote e o fundo de pelúcia vêm do Plush Desk FAQ
+            (faq-pelucia.tsx); perguntas em src/lib/faq.ts */}
+        <section className="faq" id="faq" aria-labelledby="faq-titulo">
+          <FaqPelucia titulo={TITULO_FAQ} itens={PERGUNTAS_FAQ} />
+        </section>
+
         <section className="contact" id="contato">
           <div className="glow contactGlow" aria-hidden />
           <p className="kicker">Próximo projeto</p>
@@ -385,17 +367,9 @@ export default function Home() {
         </section>
       </main>
 
-      <a
-        href={WHATSAPP}
-        target="_blank"
-        rel="noreferrer"
-        className="whatsappFloat"
-        aria-label="Falar com a WordCom pelo WhatsApp"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.075-.792.372-.273.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884a9.82 9.82 0 0 1 7.021 2.91 9.825 9.825 0 0 1 2.9 7.024c-.002 5.45-4.437 9.884-9.884 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.304-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
-        </svg>
-      </a>
+      {/* WhatsApp e formulário juntos atrás do polvo (pedido do dono); o
+          botão verde solto que ficava aqui saiu */}
+      <ContatoFlutuante whatsapp={WHATSAPP} />
 
       <FooterWordcom whatsapp={WHATSAPP} solucoes={servicos.map((servico) => servico.titulo)} />
     </>

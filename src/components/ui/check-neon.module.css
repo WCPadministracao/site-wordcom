@@ -1,0 +1,221 @@
+/* Valores do NeonCheckbox original (classes Tailwind traduzidas).
+   Paleta: --primary #00ffaa -> #8f26c1 (roxo do site); --primary-dark
+   #00cc88 (80% do primário) -> #721e9a (80% do roxo). Fundo marcado
+   rgba(0,255,170,.1) -> rgba(143,38,193,.1).
+   A borda desmarcada #721e9a sobre branco mede 8,9:1 (piso de 3:1 para
+   não-texto). Curva do check e duração (400ms, cubic-bezier(.16,1,.3,1))
+   são as do original. */
+
+.caixa {
+  --primario: #8f26c1;
+  --primario-escuro: #721e9a;
+  --tamanho: 30px;
+
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--tamanho);
+  height: var(--tamanho);
+  cursor: pointer;
+}
+
+/* Classe triplicada (0,4,0): vence `.contact .consent input[type=checkbox]`
+   (0,3,1) do melhorias.css e `.contact form .consent input` (0,2,2) do
+   original.css, que forçavam o input a 24px e 18px. Medido no navegador. */
+.caixa .entrada.entrada.entrada {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.moldura {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- caixa ---------- */
+
+.box {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--primario-escuro);
+  border-radius: 4px;
+  background: #ffffff;
+  transition:
+    border-color 400ms,
+    background-color 400ms;
+}
+
+.entrada:checked ~ .moldura .box {
+  border-color: var(--primario);
+  background: rgb(143 38 193 / 0.1);
+}
+
+.entrada:focus-visible ~ .moldura .box {
+  outline: 2px solid var(--primario);
+  outline-offset: 3px;
+}
+
+.entrada[aria-invalid="true"] ~ .moldura .box {
+  border-color: #c62828;
+}
+
+/* ---------- check ---------- */
+
+.checkArea {
+  position: absolute;
+  inset: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.check {
+  width: 80%;
+  height: 80%;
+  fill: none;
+  stroke: var(--primario);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  transform-origin: center;
+  transition:
+    stroke-dashoffset 400ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.entrada:checked ~ .moldura .check {
+  stroke-dashoffset: 0;
+  transform: scale(1.1);
+}
+
+/* ---------- brilho ---------- */
+
+.brilho {
+  position: absolute;
+  inset: -2px;
+  border-radius: 6px;
+  background: var(--primario);
+  filter: blur(12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms;
+}
+
+.entrada:checked ~ .moldura .brilho {
+  opacity: 0.2;
+}
+
+/* ---------- fios correndo pela borda ---------- */
+
+.bordas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.fio {
+  position: absolute;
+  width: 40px;
+  height: 1px;
+  background: var(--primario);
+  opacity: 0;
+  transition: opacity 400ms;
+}
+
+.fio1 { top: 0; left: -100%; animation: fluxo1 2s linear infinite; }
+.fio2 { top: -100%; right: 0; width: 1px; height: 40px; animation: fluxo2 2s linear infinite; }
+.fio3 { bottom: 0; right: -100%; animation: fluxo3 2s linear infinite; }
+.fio4 { bottom: -100%; left: 0; width: 1px; height: 40px; animation: fluxo4 2s linear infinite; }
+
+.entrada:checked ~ .moldura .fio {
+  opacity: 1;
+}
+
+@keyframes fluxo1 { from { transform: translateX(0); } to { transform: translateX(200%); } }
+@keyframes fluxo2 { from { transform: translateY(0); } to { transform: translateY(200%); } }
+@keyframes fluxo3 { from { transform: translateX(0); } to { transform: translateX(-200%); } }
+@keyframes fluxo4 { from { transform: translateY(0); } to { transform: translateY(-200%); } }
+
+/* ---------- partículas e faíscas (só ao marcar) ---------- */
+
+.particulas,
+.faiscas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.particula {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--primario);
+  box-shadow: 0 0 6px var(--primario);
+  opacity: 0;
+}
+
+.entrada:checked ~ .moldura .particula {
+  animation: explosao 0.6s ease-out forwards;
+}
+
+@keyframes explosao {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+  20% { opacity: 1; }
+  100% {
+    transform: translate(calc(-50% + var(--x, 20px)), calc(-50% + var(--y, 20px))) scale(0);
+    opacity: 0;
+  }
+}
+
+.faisca {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 1px;
+  background: linear-gradient(to right, var(--primario), transparent);
+  opacity: 0;
+}
+
+.entrada:checked ~ .moldura .faisca {
+  animation: faisca 0.6s ease-out forwards;
+}
+
+@keyframes faisca {
+  0% { transform: rotate(var(--r, 0deg)) translateX(0) scale(1); opacity: 1; }
+  100% { transform: rotate(var(--r, 0deg)) translateX(30px) scale(0); opacity: 0; }
+}
+
+/* ---------- movimento reduzido ---------- */
+
+/* O estado (caixa roxa e check) continua aparecendo, sem desenhar; os
+   efeitos decorativos e o loop dos fios param. */
+@media (prefers-reduced-motion: reduce) {
+  .check,
+  .box,
+  .brilho {
+    transition: none;
+  }
+  .fio,
+  .entrada:checked ~ .moldura .fio,
+  .entrada:checked ~ .moldura .particula,
+  .entrada:checked ~ .moldura .faisca {
+    animation: none;
+    opacity: 0;
+  }
+}

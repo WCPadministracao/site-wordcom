@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { House, Users, Lightbulb, Star, FolderKanban, ClipboardList } from "lucide-react";
+import { House, Users, Lightbulb, Star, FolderKanban, Newspaper, ClipboardList } from "lucide-react";
 import { NavBar, type NavItem } from "@/components/ui/tubelight-navbar";
 
 /* Invólucro com as seções deste site.
@@ -31,6 +31,9 @@ const SECOES: NavItem[] = [
   // Leva direto ao formulário (seção #contato). No desktop aparece "Contato";
   // no celular, o ícone de formulário (decisão do dono).
   { name: "Contato", hash: "#contato", icon: ClipboardList },
+  // Página própria, não seção da home (fica ativo em /blog e nos artigos).
+  // Fica por último, depois de Contato (decisão do dono).
+  { name: "Blog", href: "/blog", icon: Newspaper },
 ];
 
 /* Rotas que não recebem a barra.
@@ -44,6 +47,7 @@ const SECOES: NavItem[] = [
    genérico da barra e não deve conhecer rotas deste site. Este invólucro já é
    o lugar do que é específico da WordCom. */
 const ROTAS_SEM_BARRA = ["/bio"];
+const ROTAS_BARRA_SO_DESKTOP = ["/documentos-institucionais"];
 
 export function NavbarWordcom() {
   const rota = usePathname();
@@ -53,6 +57,19 @@ export function NavbarWordcom() {
     (r) => rota === r || rota.startsWith(`${r}/`),
   );
   if (escondida) return null;
+
+  /* Páginas de Ética e compliance: no celular a barra cobria o "Voltar ao
+     site" do cabeçalho; lá ela some, no desktop fica (institucional.css). */
+  const soDesktop = ROTAS_BARRA_SO_DESKTOP.some(
+    (r) => rota === r || rota.startsWith(`${r}/`),
+  );
+  if (soDesktop) {
+    return (
+      <div className="navbarSoDesktop">
+        <NavBar items={SECOES} />
+      </div>
+    );
+  }
 
   return <NavBar items={SECOES} />;
 }

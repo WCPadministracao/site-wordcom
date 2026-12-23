@@ -104,7 +104,6 @@ main > .section.agenda > .events {
    que fica aqui e so o espacamento, que nao e tipografia. */
 @media (max-width: 700px) {
   main > .section:is(.about, .agenda) { gap: 36px; }
-  main > .section.projects > .headingProjetos { margin-bottom: 8px; }
 }
 
 /* Follow the normal section flow instead of centering the title in an empty viewport. */
@@ -125,3 +124,9 @@ main > .section.clients > .heading {
 }
 
 /* O degrau de 360px tambem saiu: o piso do clamp ja protege essa faixa. */
+
+/* Plataformas: 40px entre o título e os cards (eram 64 do .heading), para o
+   card caber inteiro na tela junto do título. */
+main > .section.plataformas > .heading {
+  margin-bottom: 40px;
+}

@@ -1,0 +1,438 @@
+/* Atalhos de contato flutuantes — ver contato-flutuante.tsx.
+
+   Motion (UI funcional, números do emilkowalski, curva cubic-bezier(0.23,1,0.32,1)):
+   - leque: cada atalho sai de trás do polvo (12px à direita, escala 0,9)
+     em 200ms, com 40ms de intervalo entre eles; fecha em 150ms, sem atraso;
+   - painel: sai do canto do polvo (transform-origin embaixo à direita),
+     escala 0,95 → 1 em 200ms; fecha em 150ms.
+   Movimento reduzido: só opacidade. */
+
+.grupo,
+.painel {
+  --roxo: #8f26c1;
+  --entra: cubic-bezier(0.23, 1, 0.32, 1);
+  --baixo: max(24px, env(safe-area-inset-bottom, 0px));
+  --lado: max(24px, env(safe-area-inset-right, 0px));
+  --polvo: 58px;
+  --atalho: 50px;
+  position: fixed;
+  z-index: 70;
+  right: var(--lado);
+  bottom: var(--baixo);
+}
+
+/* ---------- polvo + leque ---------- */
+
+.grupo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  /* escondido na Hero: entra com opacidade e 10px de subida */
+  opacity: 0;
+  transform: translateY(10px);
+  visibility: hidden;
+  transition:
+    opacity 150ms ease-out,
+    transform 150ms ease-out,
+    visibility 0s linear 150ms;
+}
+
+.grupo[data-visivel] {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition:
+    opacity 250ms var(--entra),
+    transform 250ms var(--entra),
+    visibility 0s;
+}
+
+.atalhos {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.polvo,
+.atalho {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.polvo {
+  width: var(--polvo);
+  height: var(--polvo);
+  border: 2px solid #fff;
+  background: #fff;
+  box-shadow: 0 12px 30px -10px rgb(0 0 0 / 0.55), 0 2px 8px rgb(0 0 0 / 0.16), 0 0 0 1px rgb(0 0 0 / 0.08);
+  transition: box-shadow 200ms var(--entra), transform 160ms var(--entra);
+}
+
+.polvo img {
+  display: block;
+  width: 32px;
+  height: 32px;
+  transition: transform 200ms var(--entra);
+}
+
+/* aberto: anel roxo e o polvo gira um pouco, sinal de que algo abriu */
+.grupo[data-aberto] .polvo {
+  box-shadow: 0 12px 30px -10px rgb(0 0 0 / 0.55), 0 0 0 3px var(--roxo);
+}
+
+.grupo[data-aberto] .polvo img {
+  transform: rotate(-12deg) scale(0.92);
+}
+
+.polvo:active,
+.atalho:active {
+  transform: scale(0.96);
+}
+
+.atalho {
+  width: var(--atalho);
+  height: var(--atalho);
+  border: 2px solid #fff;
+  box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(0 0 0 / 0.08);
+  opacity: 0;
+  transform: translateX(14px) scale(0.9);
+  visibility: hidden;
+  transition:
+    opacity 150ms ease-out,
+    transform 150ms ease-out,
+    visibility 0s linear 150ms;
+}
+
+.grupo[data-aberto] .atalho {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition:
+    opacity 200ms var(--entra),
+    transform 200ms var(--entra),
+    visibility 0s;
+}
+
+/* o mais perto do polvo sai primeiro */
+.grupo[data-aberto] .whatsapp {
+  transition-delay: 0ms;
+}
+
+.grupo[data-aberto] .formulario {
+  transition-delay: 40ms;
+}
+
+.formulario {
+  background: #fff;
+}
+
+.formulario img {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+.whatsapp {
+  background: #25d366;
+  color: #fff;
+}
+
+.whatsapp svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.polvo:focus-visible,
+.atalho:focus-visible {
+  outline: 3px solid var(--roxo);
+  outline-offset: 3px;
+}
+
+/* rótulo no hover (só mouse; no toque os ícones já se explicam) */
+@media (hover: hover) and (pointer: fine) {
+  .atalho::after {
+    content: attr(data-rotulo);
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #000;
+    color: #fff;
+    font: 600 13px/1.2 var(--font-wordcom), Arial, sans-serif;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, 4px);
+    transition: opacity 125ms ease-out, transform 125ms ease-out;
+  }
+
+  .atalho:hover::after,
+  .atalho:focus-visible::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* ---------- painel ---------- */
+
+.painel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: min(480px, calc(100vw - 2 * var(--lado)));
+  /* acima do polvo, sem passar por baixo da barra de navegação */
+  bottom: calc(var(--baixo) + var(--polvo) + 14px);
+  max-height: min(680px, calc(100svh - var(--baixo) - var(--polvo) - 14px - 90px));
+  border-radius: 24px;
+  background: #fff;
+  color: #000;
+  font-family: var(--font-wordcom), Arial, sans-serif;
+  box-shadow: 0 30px 70px -24px rgb(0 0 0 / 0.6), 0 8px 22px -10px rgb(0 0 0 / 0.35);
+  border: 1px solid rgb(0 0 0 / 0.08);
+  overflow: hidden;
+  transform-origin: bottom right;
+  opacity: 0;
+  transform: scale(0.95);
+  visibility: hidden;
+  transition:
+    opacity 150ms ease-out,
+    transform 150ms ease-out,
+    visibility 0s linear 150ms;
+}
+
+.painel[data-aberto] {
+  opacity: 1;
+  transform: scale(1);
+  visibility: visible;
+  transition:
+    opacity 200ms var(--entra),
+    transform 200ms var(--entra),
+    visibility 0s;
+}
+
+.painel *,
+.painel *::before,
+.painel *::after {
+  box-sizing: border-box;
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 16px 12px 24px;
+}
+
+.titulo {
+  margin: 0;
+  font-family: var(--font-titulo), var(--font-wordcom), sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  outline: none;
+}
+
+.minimizar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgb(0 0 0 / 0.12);
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
+}
+
+.minimizar:focus-visible {
+  outline: 3px solid var(--roxo);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .minimizar:hover {
+    background: #f6eefb;
+    border-color: rgb(143 38 193 / 0.45);
+  }
+}
+
+.corpo {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 24px 24px;
+}
+
+/* ---------- formulário (os mesmos campos da seção de contato) ---------- */
+
+.corpo :global(form) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "nome empresa"
+    "email email"
+    "telefone servico"
+    "mensagem mensagem";
+  gap: 14px 12px;
+  align-items: end;
+  position: relative;
+}
+
+.corpo :global(.campoNome) { grid-area: nome; }
+.corpo :global(.campoEmpresa) { grid-area: empresa; }
+.corpo :global(.campoEmail) { grid-area: email; }
+.corpo :global(.campoTelefone) { grid-area: telefone; }
+.corpo :global(.campoServico) { grid-area: servico; }
+.corpo :global(.campoMensagem) { grid-area: mensagem; }
+
+.corpo :global(form) > :global(:is(.consent, .formStatus, button)) {
+  grid-column: 1 / -1;
+}
+
+.corpo :global(label) {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.corpo :global(label) > span {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: rgb(0 0 0 / 0.72);
+}
+
+.corpo :global(:is(input:not([type="checkbox"]), select, textarea)) {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 11px 14px;
+  border: 1px solid rgb(0 0 0 / 0.22);
+  border-radius: 14px;
+  background: rgb(0 0 0 / 0.03);
+  color: #000;
+  font: inherit;
+  font-size: 16px;
+  caret-color: #ff5f01;
+  outline: none;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.corpo :global(select) {
+  text-overflow: ellipsis;
+  padding-right: 30px;
+}
+
+.corpo :global(textarea) {
+  min-height: 92px;
+  resize: none; /* cresce sozinha com o texto */
+}
+
+.corpo :global(:is(input, textarea))::placeholder {
+  color: rgb(0 0 0 / 0.55);
+}
+
+.corpo :global(:is(input:not([type="checkbox"]), select, textarea)):focus-visible {
+  border-color: var(--roxo);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgb(143 38 193 / 0.18);
+}
+
+.corpo :global(.consent) {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.corpo :global(.consent) > span:last-child {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: rgb(0 0 0 / 0.72);
+}
+
+.corpo :global(.formStatus) {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.corpo :global(.formStatus.error) {
+  color: #a1221b;
+  background: #fdeeed;
+  border: 1px solid #f3c2bf;
+}
+
+.corpo :global(.formStatus.success) {
+  color: #146c3a;
+  background: #e9f7ef;
+  border: 1px solid #b7e3c8;
+}
+
+.corpo :global(.honeypot) {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+}
+
+/* ---------- celular ---------- */
+
+@media (max-width: 760px) {
+  .grupo,
+  .painel {
+    --baixo: max(16px, env(safe-area-inset-bottom, 0px));
+    --lado: max(16px, env(safe-area-inset-right, 0px));
+    --polvo: 54px;
+    --atalho: 48px;
+  }
+
+  .painel {
+    width: calc(100vw - 2 * var(--lado));
+    max-height: min(600px, calc(100svh - var(--baixo) - var(--polvo) - 14px - 86px));
+  }
+
+  .topo {
+    padding: 16px 12px 10px 18px;
+  }
+
+  .titulo {
+    font-size: 20px;
+  }
+
+  .corpo {
+    padding: 4px 18px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grupo,
+  .atalho,
+  .grupo[data-aberto] .atalho,
+  .painel,
+  .painel[data-aberto],
+  .grupo[data-aberto] .polvo img,
+  .polvo:active,
+  .atalho:active {
+    transform: none;
+  }
+}

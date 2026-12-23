@@ -203,3 +203,12 @@
     min-width: 44px;
   }
 }
+
+/* Com o item "Blog" a barra tem 7 ícones e passava 4px da tela em 360px.
+   Nos aparelhos mais estreitos o respiro lateral de cada ícone encolhe; o
+   alvo de toque continua com 44px de largura mínima. */
+@media (max-width: 380px) {
+  .link {
+    padding: 0 10px;
+  }
+}

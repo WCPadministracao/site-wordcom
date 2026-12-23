@@ -1,0 +1,230 @@
+/* Valores do Apple Card Carousel original, traduzidos das classes Tailwind
+   (1 unidade = 4px). Breakpoints sm 640px e lg 1024px, como lá. */
+
+.carrossel {
+  position: relative;
+  width: 100%;
+  /* 3 cards de 370 + 2 vãos de 24 + 32 de cada lado = 1222px: no desktop
+     os três cabem inteiros */
+  max-width: 1222px;
+  margin-inline: auto;
+  /* os cards medem a própria largura disponível (cqi) para os três caberem
+     lado a lado no desktop, sem o último ficar cortado na borda */
+  container-type: inline-size;
+}
+
+.janela {
+  overflow: hidden;
+}
+
+/* -ml-6 + px-4/sm:px-8 + py-4: o py dá espaço para o card crescer 2% no
+   hover sem ser cortado pela janela. */
+/* Centralizada quando os cards cabem; "safe" volta a alinhar no começo
+   quando transbordam (celular), senão o primeiro card sairia pela esquerda
+   sem como rolar até ele. */
+.trilho {
+  display: flex;
+  justify-content: safe center;
+  margin-left: -24px;
+  /* 48px embaixo: a sombra do card (0 20px 40px) precisa caber dentro da
+     janela, que corta o que transborda — com 16px ela saía com corte reto. */
+  padding: 16px 16px 48px;
+  touch-action: pan-y pinch-zoom;
+}
+
+.item {
+  flex: 0 0 auto;
+  min-width: 0;
+  padding-left: 24px;
+}
+
+/* ---------- card ---------- */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  /* Altura = o menor de três limites:
+     --alto        o tamanho do degrau do original;
+     --reserva     a tela menos a navbar e a navegação: o card cabe inteiro
+                   na tela (o título pode já ter subido, de propósito — é o
+                   que deixa o card grande);
+     --pela-largura no desktop, o que deixa os três lado a lado sem corte.
+     A largura sai da proporção do degrau. */
+  --alto: 460px;
+  --reserva: 200px;
+  height: min(var(--alto), calc(100svh - var(--reserva)), var(--pela-largura, 9999px));
+  width: auto;
+  aspect-ratio: 280 / 460;
+  padding: 24px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #000000;
+  /* O fio claro do original (#e5e5e5) virava um halo em volta dos cards
+     escuros. No lugar: fio escuro de 8% (some sobre imagem escura e marca
+     a borda do card claro do ENIP) + sombra suave com deslocamento e
+     desfoque, que separa o card do branco da seção. */
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.08),
+    0 1px 2px rgb(0 0 0 / 0.06),
+    0 20px 40px -20px rgb(0 0 0 / 0.35);
+  color: #ffffff;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 300ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card:focus-visible {
+  outline: 2px solid #8f26c1;
+  outline-offset: 4px;
+}
+
+.imagem {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* As imagens já vêm recortadas na proporção do card desktop (370:600),
+     com a janela escolhida à mão: cover não corta nada no desktop. */
+  object-fit: cover;
+  object-position: top;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.rodape {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.seta {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #000000;
+  /* sobre o card claro do ENIP o círculo branco sumia: fio de 8% e sombra
+     curta dão o contorno sem pesar nos cards escuros */
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.08),
+    0 4px 12px -2px rgb(0 0 0 / 0.25);
+}
+
+.seta svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: scale(1.02);
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.08),
+      0 1px 2px rgb(0 0 0 / 0.06),
+      0 28px 48px -20px rgb(0 0 0 / 0.42);
+  }
+  .card:hover .seta svg {
+    transform: rotate(45deg);
+  }
+  .card:hover .seta {
+    background: rgb(255 255 255 / 0.8);
+  }
+}
+
+.card:focus-visible .seta svg {
+  transform: rotate(45deg);
+}
+
+/* ---------- navegação ---------- */
+
+.navegacao {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  /* 24 do original, descontado o espaço extra que a sombra ganhou */
+  margin-top: -8px;
+  padding-inline: 16px;
+}
+
+.botaoNav {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #e5e5e5;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #000000;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  cursor: pointer;
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.botaoNav svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .botaoNav:hover:not(:disabled) {
+    background: #f5f5f5;
+  }
+}
+
+.botaoNav:focus-visible {
+  outline: 2px solid #8f26c1;
+  outline-offset: 2px;
+}
+
+.botaoNav:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---------- degraus do original ---------- */
+
+@media (min-width: 640px) {
+  .trilho { padding-inline: 32px; }
+  .navegacao { padding-inline: 32px; }
+  .card {
+    --alto: 520px;
+    --reserva: 200px;
+    aspect-ratio: 320 / 520;
+    padding: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* O original vai a 370x600 aqui; reduzido a 520 de altura, a pedido do
+     dono, na proporção do degrau (370/600). */
+  /* Desktop: o tamanho do original (370x600). Reserva de 140px = navbar
+     flutuante (~92) + folga embaixo. Pela largura: 3 cards + 2 vãos de 24
+     + 32 de cada lado = 100cqi, logo cada card tem (100cqi - 112px) / 3 de
+     largura, convertido em altura pela proporção 600/370. */
+  .card {
+    --alto: 600px;
+    --reserva: 140px;
+    --pela-largura: calc((100cqi - 112px) / 3 * 600 / 370);
+    aspect-ratio: 370 / 600;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .seta svg {
+    transition: none;
+  }
+  .card:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,275 @@
+/* Blocos alternados preto e branco na home, por decisão do dono: sai a
+   imagem de fundo fixa (fundo-site.webp a 15%) e cada seção vira um bloco
+   chapado de tela cheia.
+
+   PALETA
+
+     preto   #000000  o mesmo chão da hero e do rodapé rasgado
+     branco  #ffffff  fundo dos blocos claros
+     #eeeeee          segue como tinta clara sobre o preto (hero, Quem somos,
+                      rodapé já usam)
+
+   Entre #ffffff e #eeeeee para o bloco claro, ganhou #ffffff por medida: o
+   laranja da marca #ff5f01 dos destaques dos títulos dá 3,05:1 no branco e
+   2,63:1 no #eeeeee. Título grande pede 3:1 — no #eeeeee reprovaria.
+
+   ORDEM (vizinhos nunca repetem a cor)
+
+     hero preto · números + Quem somos branco · Soluções preto ·
+     Setores branco · Cases preto · Clientes branco · Estrutura preto ·
+     Projetos branco · Agenda preto · Contato branco · rodapé preto
+
+   Quem vai para o preto tem arte escura que não pode ficar sobre branco
+   (cards neon de Soluções, capas de Cases) ou cards claros que precisam do
+   escuro em volta (Agenda). Os blocos pretos não mudam de tinta: o texto
+   claro deles já era medido contra fundo escuro.
+
+   Seletores ancorados no id da seção (1,0,x): vencem as regras de classe do
+   original.css/melhorias.css sem !important. Importada por último. */
+
+:root {
+  --bloco-preto: #000000;
+  --bloco-branco: #ffffff;
+  --tinta-bloco-branco: #000000;
+  /* secundário: preto a 68% sobre branco = #525252, 7,8:1 */
+  --tinta-bloco-branco-2: rgb(0 0 0 / 0.68);
+  /* laranja escurecido para texto pequeno no branco: #b83f00 = 5,49:1.
+     O #ff5f01 só passa em título grande (3,05:1). */
+  --laranja-bloco-branco: #b83f00;
+  --fio-bloco-branco: rgb(0 0 0 / 0.14);
+}
+
+body {
+  background-color: var(--bloco-preto);
+}
+
+/* ---------- fundos ---------- */
+
+main > :is(#solucoes, #cases, #estrutura, #agenda) {
+  background: var(--bloco-preto);
+}
+
+main > :is(.numbers, #quem-somos, #setores, #clientes, #projetos, #contato) {
+  background: var(--bloco-branco);
+  color: var(--tinta-bloco-branco);
+}
+
+/* O brilho decorativo do contato era para o fundo escuro. */
+main > #contato .contactGlow {
+  display: none;
+}
+
+/* ---------- tela cheia ---------- */
+
+/* secoes.css já dá 100svh a toda seção, menos Clientes, que tinha sido
+   tirada do centro de propósito. Volta a ocupar a tela, com o conteúdo no
+   meio do bloco. */
+main > #clientes.section.clients {
+  min-height: 100svh;
+  align-content: center;
+}
+
+/* ---------- tinta dos blocos brancos ---------- */
+
+/* Títulos: palavras do BlurText e o h2 inteiro. O destaque laranja pinta
+   por background-clip e não é afetado (cor transparente). */
+main > :is(#setores, #clientes, #projetos, #contato) h2,
+main > :is(#setores, #clientes, #projetos, #contato) h2 > span:not(.tituloDestaque),
+main > :is(#setores, #clientes, #projetos, #contato) h2 > :not(.tituloDestaque) > span {
+  color: var(--tinta-bloco-branco);
+}
+
+main > :is(#setores, #clientes, #projetos, #contato) .kicker {
+  color: var(--laranja-bloco-branco);
+}
+
+/* números */
+main > .numbers b {
+  color: var(--tinta-bloco-branco);
+}
+main > .numbers span {
+  color: var(--tinta-bloco-branco-2);
+}
+main > .numbers > * {
+  border-color: var(--fio-bloco-branco);
+}
+
+/* Quem somos: o módulo herda a cor da trilha (#eeeeee); a régua usa o
+   mesmo tom a 17%. */
+main > #quem-somos.trilha {
+  color: var(--tinta-bloco-branco);
+}
+main > #quem-somos [class*="fio"],
+main > #quem-somos [class*="tique"] {
+  background-color: rgb(0 0 0 / 0.17);
+}
+
+/* Setores */
+main > #setores .setoresFaqIntro p {
+  color: var(--tinta-bloco-branco-2);
+}
+main > #setores .setoresFaqContact a,
+main > #setores .faqSector {
+  color: var(--laranja-bloco-branco);
+}
+main > #setores .faqQuestion {
+  color: var(--tinta-bloco-branco);
+}
+main > #setores .faqChevron {
+  stroke: var(--tinta-bloco-branco-2);
+  color: var(--tinta-bloco-branco-2);
+}
+main > #setores :is(.setoresFaq, .faqItem) {
+  border-color: var(--fio-bloco-branco);
+}
+main > #setores .faqItem :is(p, li, [class*="Answer"], [class*="answer"]) {
+  color: var(--tinta-bloco-branco-2);
+}
+
+/* Clientes: a faixa branca dos logos agora some no próprio bloco. */
+main > #clientes li {
+  color: var(--tinta-bloco-branco);
+}
+
+/* Contato: formulário */
+main > #contato > p,
+main > #contato > div > p {
+  color: var(--tinta-bloco-branco-2);
+}
+main > #contato label,
+main > #contato label > span {
+  color: var(--tinta-bloco-branco-2);
+}
+main > #contato :is(input, select, textarea) {
+  background: rgb(0 0 0 / 0.03);
+  border-color: rgb(0 0 0 / 0.22);
+  color: var(--tinta-bloco-branco);
+  caret-color: #ff5f01;
+}
+main > #contato :is(input, textarea)::placeholder {
+  color: rgb(0 0 0 / 0.55); /* #737373, 4,7:1 */
+}
+
+/* Consentimento: a caixa animada tem 30px; o texto alinha pelo centro dela
+   em vez de pelo topo (o 18px antigo alinhava pelo topo). */
+main > #contato .consent {
+  align-items: center;
+}
+
+/* Texto da autorização em letra normal e 16px, a pedido do dono. Herdava de
+   `.contact label span` o estilo dos rótulos dos campos ("NOME", "E-MAIL"):
+   caixa alta, 11px e espaçamento de 1,76px — ilegível para um texto de
+   consentimento. A medida fica no limite de leitura do projeto. */
+main > #contato .consent > span:last-child {
+  max-width: 65ch;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--tinta-bloco-branco-2);
+}
+
+/* Clientes no celular: título no topo do bloco, como nas outras seções. O
+   bloco tem a tela inteira e o conteúdo é curto; centralizado, o título
+   caía no meio da tela. */
+@media (max-width: 767px) {
+  /* 112px: o rótulo sai de baixo da navbar flutuante (que termina em 74px)
+     e fica na faixa das outras seções no celular, medidas entre 104 e
+     136px (Projetos 104, Agenda 119, Cases 136). */
+  main > #clientes.section.clients {
+    align-content: start;
+    padding-top: 112px;
+    /* No celular o bloco fica do tamanho do conteúdo (título, faixa e
+       botão), sem a tela inteira de espaço vazio embaixo. Ao abrir "Ver
+       todas", o painel cresce e a seção cresce junto, mostrando as 28. */
+    min-height: 0;
+    padding-bottom: 56px;
+  }
+}
+
+/* FAQ: a seção inteira é o componente (fundo de pelúcia preto incluso);
+   sem padding próprio e sem a centralização das outras seções. */
+main > section#faq {
+  display: block;
+  padding: 0;
+  align-content: normal;
+  background: #000;
+}
+
+/* Celular: a FAQ fica do tamanho do conteúdo (secoes.css dá 100svh a toda
+   seção); só cresce quando uma pergunta abre — pedido do dono. */
+@media (max-width: 767px) {
+  main > section#faq {
+    min-height: 0;
+  }
+}
+
+/* ---------- formulário de contato compacto (pedido do dono) ---------- */
+
+/* Desktop: "Conte brevemente o desafio" ao lado de "Como podemos ajudar?";
+   a caixa de texto ocupa a mesma altura do select (pode ser esticada). */
+@media (min-width: 701px) {
+  main > #contato form .campoMensagem {
+    grid-column: auto;
+  }
+
+  main > #contato form .campoMensagem textarea {
+    flex: 1 1 auto;
+    height: 0;
+    min-height: 0;
+    resize: none; /* cresce sozinha com o texto */
+  }
+}
+
+/* Celular: campos curtos em pares em vez de um embaixo do outro.
+   Nome | Empresa · E-mail inteiro · Telefone | Frente · Mensagem inteira. */
+@media (max-width: 700px) {
+  main > #contato form {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "nome empresa"
+      "email email"
+      "telefone servico"
+      "mensagem mensagem";
+    gap: 16px 12px;
+    align-items: end;
+  }
+
+  main > #contato form .campoNome { grid-area: nome; }
+  main > #contato form .campoEmpresa { grid-area: empresa; }
+  main > #contato form .campoEmail { grid-area: email; }
+  main > #contato form .campoTelefone { grid-area: telefone; }
+  main > #contato form .campoServico { grid-area: servico; }
+  main > #contato form .campoMensagem { grid-area: mensagem; }
+
+  main > #contato form > :is(.consent, .formStatus, button) {
+    grid-column: 1 / -1;
+  }
+
+  main > #contato form label {
+    gap: 7px;
+    min-width: 0;
+  }
+
+  main > #contato form :is(input:not([type="checkbox"]), select) {
+    min-width: 0;
+    width: 100%;
+    min-height: 48px;
+    padding-block: 12px;
+  }
+
+  main > #contato form select {
+    text-overflow: ellipsis;
+    padding-right: 30px;
+  }
+
+  main > #contato form textarea {
+    min-height: 96px;
+  }
+}
+
+/* Mensagem: cresce sozinha com o texto (ver formulario-contato.tsx), sem a
+   alça de redimensionar. */
+main > #contato textarea {
+  resize: none;
+}

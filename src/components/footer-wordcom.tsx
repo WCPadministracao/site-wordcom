@@ -12,6 +12,7 @@ const navegacao = [
   { nome: "Nossas marcas", href: "#clientes" },
   { nome: "Projetos", href: "#projetos" },
   { nome: "Agenda", href: "#agenda" },
+  { nome: "Blog", href: "/blog" },
 ];
 
 const documentos: { nome: string; icone: "escudo" | "arquivo" }[] = [
