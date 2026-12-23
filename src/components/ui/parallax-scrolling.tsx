@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
+import { registrarLenis } from "@/lib/rolagem";
 import "./parallax-scrolling.module.css";
 
 /* Comportamento do Parallax Layers (Osmo, via 21st.dev), sem o conteúdo do
@@ -68,6 +69,7 @@ export function ParallaxComponent({ alvo, start = "0% 0%", end = "100% 0%" }: Pr
     }
 
     const lenis = new Lenis({ allowNestedScroll: true });
+    registrarLenis(lenis);
     lenis.on("scroll", ScrollTrigger.update);
     const raf = (time: number) => {
       lenis.raf(time * 1000);
@@ -80,6 +82,7 @@ export function ParallaxComponent({ alvo, start = "0% 0%", end = "100% 0%" }: Pr
       tl?.kill();
       gsap.ticker.remove(raf);
       gsap.ticker.lagSmoothing(500, 33);
+      registrarLenis(null);
       lenis.destroy();
     };
   }, [alvo, start, end]);

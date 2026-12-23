@@ -74,8 +74,10 @@ export function QuemSomosRoda() {
   const degrau = useSyncExternalStore(assinar, degrauAtual, () => -1);
   const medida = degrau >= 0 ? DEGRAUS[degrau] : PADRAO;
   const quieto = useSyncExternalStore(assinarQuieto, lerQuieto, () => false);
-  const [posicao, setPosicao] = useState(0);
   const percursoRef = useRef(0);
+  // a rolagem manda na roda direto, sem passar pelo estado do React (um
+  // re-render da seção por quadro de rolagem pesava e engasgava)
+  const roda = useRef<{ irPara: (posicao: number) => void }>(null);
 
   // trilha: uma tela + (n−1) passos; a posição da roda segue a rolagem
   useEffect(() => {
@@ -88,7 +90,7 @@ export function QuemSomosRoda() {
     const mover = () => {
       quadro = 0;
       const p = Math.min(1, Math.max(0, -trilha.getBoundingClientRect().top / (percursoRef.current || 1)));
-      setPosicao(p * (SERVICOS.length - 1));
+      roda.current?.irPara(p * (SERVICOS.length - 1));
     };
     const medir = () => {
       percursoRef.current = Math.round(innerHeight * PASSO_TELA * (SERVICOS.length - 1));
@@ -149,10 +151,18 @@ export function QuemSomosRoda() {
           fontSize={medida.fontSize}
           spacing={medida.spacing}
           inset={medida.inset}
-          posicao={quieto ? undefined : posicao}
+          controle={quieto ? undefined : roda}
+          // a página já vem suavizada pelo Lenis; 200ms por cima deixava a
+          // roda pesada, sempre atrás da rolagem
+          smoothing={quieto ? undefined : 90}
           centro={quieto ? undefined : { inicio: CENTRO_INICIO, fim: CENTRO_FIM }}
           onEscolher={quieto ? undefined : escolher}
           style={medida.quebra ? { ["--ow-quebra" as string]: "normal", ["--ow-entrelinha" as string]: 1.1, ["--ow-largura-max" as string]: `calc(100% - ${medida.inset * 2}px)` } : undefined}
+          // Sem desfoque: refazer o blur dos 8 textos grandes a cada quadro
+          // era o que mais pesava na rolagem (medido: 10–18 quadros lentos
+          // em 240 com blur, 0–4 sem). A transparência dos itens distantes
+          // continua dando a profundidade da roda.
+          blur={0}
           textColor="#8f26c1"
           activeColor="#ff5f01"
           aria-label="Serviços da Wordcom"

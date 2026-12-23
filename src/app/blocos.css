@@ -272,4 +272,8 @@ main > section#faq {
    alça de redimensionar. */
 main > #contato textarea {
   resize: none;
+  /* sem barra de rolagem: com a caixa vazia o texto de exemplo passava 3px
+     da altura e o navegador desenhava a barra (o "preto" no canto direito).
+     Ela só volta, pelo JS, quando o texto passa do limite de altura. */
+  overflow-y: hidden;
 }

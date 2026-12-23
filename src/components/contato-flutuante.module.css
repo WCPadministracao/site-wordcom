@@ -342,6 +342,7 @@
 .corpo :global(textarea) {
   min-height: 92px;
   resize: none; /* cresce sozinha com o texto */
+  overflow-y: hidden; /* a barra só aparece, pelo JS, depois do limite */
 }
 
 .corpo :global(:is(input, textarea))::placeholder {

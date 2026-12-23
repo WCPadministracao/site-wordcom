@@ -6,6 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import type { LucideIcon } from "lucide-react";
+import { rolarAte } from "@/lib/rolagem";
 import estilos from "./tubelight-navbar.module.css";
 
 /* Navbar "tubelight": pílula flutuante com um indicador que desliza entre os
@@ -114,6 +115,18 @@ export function NavBar({ items }: { items: NavItem[] }) {
                 className={`${estilos.link}${estaAtivo ? ` ${estilos.ativo}` : ""}`}
                 aria-current={estaAtivo ? "true" : undefined}
                 aria-label={item.imageSrc ? "WordCom — início" : item.name}
+                onClick={(e) => {
+                  /* Na home, âncora da própria página: rola com o Lenis em
+                     duração curta (ver lib/rolagem) em vez da rolagem nativa,
+                     que demorava. Ctrl/Cmd/Shift-clique seguem o padrão. */
+                  if (!naHome || !item.hash || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                  const alvo = document.querySelector<HTMLElement>(item.hash);
+                  if (!alvo) return;
+                  e.preventDefault();
+                  rolarAte(alvo);
+                  history.pushState(null, "", item.hash);
+                  setAtivo(item.name);
+                }}
               >
                 {item.imageSrc ? <Image src={item.imageSrc} alt="" width={28} height={32} className={estilos.marca}
                     /* a barra e fixa no topo: esta marca e o maior elemento

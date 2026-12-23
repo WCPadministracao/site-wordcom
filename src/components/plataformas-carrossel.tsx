@@ -82,11 +82,14 @@ export function PlataformasCarrossel() {
 
   useEffect(() => {
     if (!api) return;
-    atualizar();
+    // 1ª leitura no próximo quadro, não dentro do efeito (setState síncrono
+    // em efeito dispara render em cascata — regra do lint do React)
+    const primeiro = requestAnimationFrame(atualizar);
     api.on("select", atualizar);
     api.on("reInit", atualizar);
     api.on("scroll", atualizar);
     return () => {
+      cancelAnimationFrame(primeiro);
       api.off("select", atualizar);
       api.off("reInit", atualizar);
       api.off("scroll", atualizar);

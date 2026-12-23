@@ -1,6 +1,17 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type PointerEvent,
+  type Ref,
+} from "react";
 import s from "./option-wheel.module.css";
 
 /* Option Wheel (@amitgajare2, 21st.dev), porte do código publicado da demo.
@@ -50,6 +61,10 @@ type Props = {
   draggable?: boolean;
   /** Posição controlada de fora (índice fracionário). */
   posicao?: number;
+  /** Modo controlado sem re-render: quem controla chama `irPara` direto a
+      cada quadro de rolagem, em vez de mudar `posicao` (que redesenhava a
+      seção inteira pelo React a cada quadro). */
+  controle?: Ref<{ irPara: (posicao: number) => void }>;
   /** Pedido de troca por clique/teclado no modo controlado. */
   onEscolher?: (index: number) => void;
   /** Linha do item ativo (% da altura) indo de `inicio` no primeiro item a
@@ -80,6 +95,7 @@ export function OptionWheel({
   inset = 80,
   draggable = true,
   posicao,
+  controle,
   onEscolher,
   centro,
   className,
@@ -104,20 +120,31 @@ export function OptionWheel({
   const rem = typeof window !== "undefined" ? parseFloat(getComputedStyle(document.documentElement).fontSize) || 16 : 16;
   const quieto = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const controlada = posicao !== undefined;
+  const controlada = posicao !== undefined || controle != null;
   const escolher = useRef(onEscolher);
-  escolher.current = onEscolher;
-  aoMudar.current = onChange;
-  cfg.current = {
-    count: items.length,
-    rowH: Math.max(fontSize * spacing * rem, 1),
-    curve, tilt, blur, fade, minOpacity, side,
-    smoothing: quieto ? 1 : smoothing,
-    draggable: draggable && !controlada, items, centro,
-  };
+  const rowH = Math.max(fontSize * spacing * rem, 1);
+  // configuração lida pelo laço de animação; atualizada depois do render
+  // (escrever em ref durante o render é proibido pelas regras do React)
+  useLayoutEffect(() => {
+    escolher.current = onEscolher;
+    aoMudar.current = onChange;
+    cfg.current = {
+      count: items.length,
+      rowH,
+      curve, tilt, blur, fade, minOpacity, side,
+      smoothing: quieto ? 1 : smoothing,
+      draggable: draggable && !controlada, items, centro,
+    };
+  });
 
-  const passo = useCallback((t: number) => {
-    const dt = Math.min((t - ultimoT.current) / 1000, 0.05);
+  const passo = useRef<(t: number) => void>(() => {});
+  useLayoutEffect(() => {
+    passo.current = (t: number) => {
+    // O laço não é reiniciado a cada pedido (ver animar), mas o 1º quadro
+    // pode ter carimbo anterior ao performance.now() do início: sem o piso
+    // em 0, dt negativo fazia a roda andar para trás um instante — o
+    // "travado" da rolagem.
+    const dt = Math.max(0, Math.min((t - ultimoT.current) / 1000, 0.05));
     ultimoT.current = t;
     const c = cfg.current;
     const tau = Math.max(c.smoothing, 1) / 1000;
@@ -155,14 +182,18 @@ export function OptionWheel({
       el.style.filter = c.blur > 0 ? `blur(${(ad * c.blur).toFixed(2)}px)` : "none";
       el.style.setProperty("--ow-p", Math.max(0, 1 - Math.min(ad, 1)).toFixed(4));
     }
-    quadro.current = chegou ? null : requestAnimationFrame(passo);
+    quadro.current = chegou ? null : requestAnimationFrame((q) => passo.current(q));
+    };
   }, []);
 
+  // Se o laço já está rodando, só o alvo muda: ele persegue o novo alvo no
+  // próximo quadro. Antes cada pedido cancelava e recomeçava o laço — com a
+  // rolagem pedindo a cada quadro, o tempo zerava sem parar.
   const animar = useCallback(() => {
-    if (quadro.current != null) cancelAnimationFrame(quadro.current);
+    if (quadro.current != null) return;
     ultimoT.current = performance.now();
-    quadro.current = requestAnimationFrame(passo);
-  }, [passo]);
+    quadro.current = requestAnimationFrame((q) => passo.current(q));
+  }, []);
 
   const irPara = useCallback((destino: number, encaixar: boolean) => {
     const c = cfg.current;
@@ -272,6 +303,7 @@ export function OptionWheel({
   useEffect(() => {
     if (posicao !== undefined) irPara(posicao, false);
   }, [posicao, irPara]);
+  useImperativeHandle(controle, () => ({ irPara: (p: number) => irPara(p, false) }), [irPara]);
 
   useEffect(() => () => {
     if (quadro.current != null) cancelAnimationFrame(quadro.current);
