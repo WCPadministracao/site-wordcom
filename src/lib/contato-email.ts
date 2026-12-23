@@ -1,4 +1,6 @@
-export const DESTINATARIO_CONTATO = "comercial@wordcom.com.br";
+// Caixa que recebe os contatos do site (decisão do dono, 23/12/2026: antes era
+// comercial@; passou a ser só administracao@).
+export const DESTINATARIO_CONTATO = "administracao@wordcom.com.br";
 export const LOGO_CONTATO_CID = "wordcom-logo@wordcom.com.br";
 
 const LIMITES = { nome: 100, email: 150, empresa: 120, telefone: 15, servico: 100, mensagem: 2000 } as const;

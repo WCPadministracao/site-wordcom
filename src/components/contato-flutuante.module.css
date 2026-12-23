@@ -335,8 +335,14 @@
 }
 
 .corpo :global(select) {
+  color-scheme: light;
   text-overflow: ellipsis;
   padding-right: 30px;
+}
+
+.corpo :global(select option) {
+  background: #fff;
+  color: #000;
 }
 
 .corpo :global(textarea) {

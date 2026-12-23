@@ -277,3 +277,27 @@ main > #contato textarea {
      Ela só volta, pelo JS, quando o texto passa do limite de altura. */
   overflow-y: hidden;
 }
+
+/* "Como podemos ajudar?": a lista aberta saía preta com texto escuro. O
+   fundo semitransparente do campo fazia o Windows desenhar a lista no
+   escuro; as opções ganham fundo e texto explícitos. */
+main > #contato select {
+  color-scheme: light;
+}
+main > #contato select option {
+  background: #fff;
+  color: #000;
+}
+
+/* Avisos de envio: as cores eram da versão escura antiga (texto quase
+   branco sobre verde claro, ilegível no bloco branco). */
+main > #contato .formStatus.success {
+  color: #146c3a; /* 5,9:1 sobre o fundo */
+  background: #e9f7ef;
+  border: 1px solid #b7e3c8;
+}
+main > #contato .formStatus.error {
+  color: #a1221b; /* 6,7:1 sobre o fundo */
+  background: #fdeeed;
+  border: 1px solid #f3c2bf;
+}
